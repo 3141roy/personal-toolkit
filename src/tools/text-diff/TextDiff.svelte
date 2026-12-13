@@ -62,13 +62,17 @@
         <button
           type="button"
           class:active={viewMode === 'side-by-side'}
-          onclick={() => (viewMode = 'side-by-side')}>{copy.sideBySideLabel}</button
+          onclick={() => (viewMode = 'side-by-side')}
         >
+          {copy.sideBySideLabel}
+        </button>
         <button
           type="button"
           class:active={viewMode === 'unified'}
-          onclick={() => (viewMode = 'unified')}>{copy.unifiedLabel}</button
+          onclick={() => (viewMode = 'unified')}
         >
+          {copy.unifiedLabel}
+        </button>
       </div>
 
       <label class="checkbox">
@@ -99,9 +103,9 @@
           >
             <span class="line-num before">{line.beforeLine ?? ''}</span>
             <span class="line-num after">{line.afterLine ?? ''}</span>
-            <span class="marker"
-              >{line.type === 'added' ? '+' : line.type === 'removed' ? '−' : ''}</span
-            >
+            <span class="marker">
+              {line.type === 'added' ? '+' : line.type === 'removed' ? '−' : ''}
+            </span>
             <span class="text">
               {#if line.segments}
                 {#each line.segments as segment, j (j)}

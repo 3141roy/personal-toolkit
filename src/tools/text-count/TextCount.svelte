@@ -20,9 +20,9 @@
   <div class="input-wrap">
     <textarea bind:value={input} placeholder={copy.placeholder} spellcheck="false"></textarea>
     {#if input}
-      <button type="button" class="copy-chip" onclick={handleCopy}
-        >{copied ? copy.copied : copy.copyButton}</button
-      >
+      <button type="button" class="copy-chip" onclick={handleCopy}>
+        {copied ? copy.copied : copy.copyButton}
+      </button>
     {/if}
   </div>
 

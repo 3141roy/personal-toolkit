@@ -76,9 +76,9 @@
   <div class="card">
     <div class="display" class:blank={!value}>
       {#if value}
-        <output class="value" aria-live="off"
-          >{#each runs as run}<span class={run.kind}>{run.text}</span>{/each}</output
-        >
+        <output class="value" aria-live="off">
+          {#each runs as run}<span class={run.kind}>{run.text}</span>{/each}
+        </output>
       {:else}
         <p class="empty">{copy.empty}</p>
       {/if}
@@ -123,8 +123,10 @@
               class="pill"
               class:on={activePreset === name}
               aria-pressed={activePreset === name}
-              onclick={() => (pw = { ...PRESETS[name] })}>{copy.presets[name]}</button
+              onclick={() => (pw = { ...PRESETS[name] })}
             >
+              {copy.presets[name]}
+            </button>
           {/each}
         </div>
       </div>
@@ -146,16 +148,20 @@
               aria-label={copy.setNames[set]}
               title={copy.setNames[set]}
               disabled={pw[set] && activeSets === 1}
-              onclick={() => (pw[set] = !pw[set])}>{copy.sets[set]}</button
+              onclick={() => (pw[set] = !pw[set])}
             >
+              {copy.sets[set]}
+            </button>
           {/each}
           <button
             class="pill"
             class:on={pw.ambiguous}
             aria-pressed={pw.ambiguous}
             title={copy.ambiguousHint}
-            onclick={() => (pw.ambiguous = !pw.ambiguous)}>{copy.ambiguous}</button
+            onclick={() => (pw.ambiguous = !pw.ambiguous)}
           >
+            {copy.ambiguous}
+          </button>
         </div>
       </div>
     {:else}
@@ -173,8 +179,10 @@
               class="pill"
               class:on={pp.separator === sep}
               aria-pressed={pp.separator === sep}
-              onclick={() => (pp.separator = sep)}>{label}</button
+              onclick={() => (pp.separator = sep)}
             >
+              {label}
+            </button>
           {/each}
         </div>
       </div>
@@ -186,14 +194,18 @@
             class="pill"
             class:on={pp.capitalise}
             aria-pressed={pp.capitalise}
-            onclick={() => (pp.capitalise = !pp.capitalise)}>{copy.capitalise}</button
+            onclick={() => (pp.capitalise = !pp.capitalise)}
           >
+            {copy.capitalise}
+          </button>
           <button
             class="pill"
             class:on={pp.number}
             aria-pressed={pp.number}
-            onclick={() => (pp.number = !pp.number)}>{copy.number}</button
+            onclick={() => (pp.number = !pp.number)}
           >
+            {copy.number}
+          </button>
         </div>
       </div>
     {/if}

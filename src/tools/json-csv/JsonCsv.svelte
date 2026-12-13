@@ -71,9 +71,9 @@
     <button onclick={handleToJson} disabled={!input.trim()}>{copy.toJsonButton}</button>
     {#if output}
       <button onclick={handleCopy}>{copied ? copy.copied : copy.copyButton}</button>
-      <button onclick={handleDownload}
-        >{outputKind === 'csv' ? copy.downloadCsv : copy.downloadJson}</button
-      >
+      <button onclick={handleDownload}>
+        {outputKind === 'csv' ? copy.downloadCsv : copy.downloadJson}
+      </button>
     {/if}
   </div>
 

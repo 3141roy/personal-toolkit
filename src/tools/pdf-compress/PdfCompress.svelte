@@ -109,9 +109,9 @@
         : copy.done(formatBytes(inputSize), formatBytes(resultSize))}
     </p>
     {#if resultUrl}
-      <a href={resultUrl} download={`compressed-${inputFile?.name?.replace(/\.[^.]+$/, '')}.pdf`}
-        >{copy.download}</a
-      >
+      <a href={resultUrl} download={`compressed-${inputFile?.name?.replace(/\.[^.]+$/, '')}.pdf`}>
+        {copy.download}
+      </a>
       <a href={resultUrl} target="_blank" rel="noopener">{copy.preview}</a>
       {#if resultBlob}
         <div>

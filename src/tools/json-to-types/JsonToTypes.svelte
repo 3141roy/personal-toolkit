@@ -39,9 +39,9 @@
 
   <div class="targets" role="group" aria-label="Output format">
     {#each targets as name}
-      <button class="target" aria-pressed={target === name} onclick={() => (target = name)}
-        >{copy.targets[name]}</button
-      >
+      <button class="target" aria-pressed={target === name} onclick={() => (target = name)}>
+        {copy.targets[name]}
+      </button>
     {/each}
   </div>
 

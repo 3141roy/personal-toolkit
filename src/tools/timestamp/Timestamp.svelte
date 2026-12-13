@@ -180,13 +180,16 @@
           <span class="off">{offsetLabel(tz, new Date(epochMs))}</span>
         </button>
         <div class="ctl">
-          <button onclick={() => move(i, -1)} disabled={i === 0} aria-label="Move earlier">‹</button
-          >
+          <button onclick={() => move(i, -1)} disabled={i === 0} aria-label="Move earlier">
+            ‹
+          </button>
           <button
             onclick={() => move(i, 1)}
             disabled={i === zones.length - 1}
-            aria-label="Move later">›</button
+            aria-label="Move later"
           >
+            ›
+          </button>
           <button onclick={() => remove(i)} aria-label="Remove zone">×</button>
         </div>
 
@@ -205,37 +208,38 @@
             </div>
             <div class="drow">
               <span class="k">{copy.rows.iso}</span>
-              <span class="v"
-                >{isoOf(epochMs)}
-                <button class="cp" onclick={() => copyText(`iso${i}`, isoOf(epochMs))}
-                  >{copiedKey === `iso${i}` ? copy.copied : copy.copy}</button
-                ></span
-              >
+              <span class="v">
+                {isoOf(epochMs)}
+                <button class="cp" onclick={() => copyText(`iso${i}`, isoOf(epochMs))}>
+                  {copiedKey === `iso${i}` ? copy.copied : copy.copy}
+                </button>
+              </span>
             </div>
             <div class="drow">
               <span class="k">{copy.rows.unixS}</span>
-              <span class="v"
-                >{Math.floor(epochMs / 1000)}
+              <span class="v">
+                {Math.floor(epochMs / 1000)}
                 <button
                   class="cp"
                   onclick={() => copyText(`s${i}`, String(Math.floor(epochMs / 1000)))}
-                  >{copiedKey === `s${i}` ? copy.copied : copy.copy}</button
-                ></span
-              >
+                >
+                  {copiedKey === `s${i}` ? copy.copied : copy.copy}
+                </button>
+              </span>
             </div>
             <div class="drow">
               <span class="k">{copy.rows.unixMs}</span>
-              <span class="v"
-                >{epochMs}
-                <button class="cp" onclick={() => copyText(`ms${i}`, String(epochMs))}
-                  >{copiedKey === `ms${i}` ? copy.copied : copy.copy}</button
-                ></span
-              >
+              <span class="v">
+                {epochMs}
+                <button class="cp" onclick={() => copyText(`ms${i}`, String(epochMs))}>
+                  {copiedKey === `ms${i}` ? copy.copied : copy.copy}
+                </button>
+              </span>
             </div>
             <div class="drow">
-              <span class="k">{copy.rows.relative}</span><span class="v"
-                >{phrase} · {deltaText}</span
-              >
+              <span class="k">{copy.rows.relative}</span><span class="v">
+                {phrase} · {deltaText}
+              </span>
             </div>
           </div>
         {/if}
@@ -251,8 +255,10 @@
             onclick={() => {
               adding = false;
               search = '';
-            }}>{copy.close}</button
+            }}
           >
+            {copy.close}
+          </button>
         </div>
         <div class="zlist">
           {#each matches as z (z)}
