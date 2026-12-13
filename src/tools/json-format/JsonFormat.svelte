@@ -58,9 +58,9 @@
   <div class="actions">
     <button onclick={handleFormat} disabled={!isValid}>{copy.formatButton}</button>
     <button onclick={handleMinify} disabled={!isValid}>{copy.minifyButton}</button>
-    <button onclick={handleCopy} disabled={!output || !isValid}
-      >{copied ? copy.copied : copy.copyButton}</button
-    >
+    <button onclick={handleCopy} disabled={!output || !isValid}>
+      {copied ? copy.copied : copy.copyButton}
+    </button>
     <button onclick={handleDownload} disabled={!output || !isValid}>{copy.downloadButton}</button>
   </div>
 

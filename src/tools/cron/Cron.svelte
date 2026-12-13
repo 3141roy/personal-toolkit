@@ -136,9 +136,9 @@
 
 <div class="cron-tool">
   <div class="modes">
-    <button class:on={mode === 'explain'} onclick={() => (mode = 'explain')}
-      >{copy.modeExplain}</button
-    >
+    <button class:on={mode === 'explain'} onclick={() => (mode = 'explain')}>
+      {copy.modeExplain}
+    </button>
     <button class:on={mode === 'build'} onclick={() => (mode = 'build')}>{copy.modeBuild}</button>
   </div>
 
@@ -289,15 +289,15 @@
           </div>
         {:else if openChip === 'hours'}
           <div class="opts">
-            <button class:on={b.hours.mode === 'all'} onclick={() => (b.hours.mode = 'all')}
-              >any hour</button
-            >
-            <button class:on={b.hours.mode === 'range'} onclick={() => (b.hours.mode = 'range')}
-              >a window</button
-            >
-            <button class:on={b.hours.mode === 'everyN'} onclick={() => (b.hours.mode = 'everyN')}
-              >every N hours</button
-            >
+            <button class:on={b.hours.mode === 'all'} onclick={() => (b.hours.mode = 'all')}>
+              any hour
+            </button>
+            <button class:on={b.hours.mode === 'range'} onclick={() => (b.hours.mode = 'range')}>
+              a window
+            </button>
+            <button class:on={b.hours.mode === 'everyN'} onclick={() => (b.hours.mode = 'everyN')}>
+              every N hours
+            </button>
           </div>
           {#if b.hours.mode === 'range'}
             <div class="prow">
@@ -310,34 +310,39 @@
             </div>
             <div class="prow">
               <span>to</span><input type="range" min="0" max="23" bind:value={b.hours.to} /><span
-                class="v">{b.hours.to}:59</span
+                class="v"
               >
+                {b.hours.to}:59
+              </span>
             </div>
           {:else if b.hours.mode === 'everyN'}
             <div class="prow">
-              <input type="range" min="1" max="23" bind:value={b.hours.everyN} /><span class="v"
-                >every {b.hours.everyN}h</span
-              >
+              <input type="range" min="1" max="23" bind:value={b.hours.everyN} /><span class="v">
+                every {b.hours.everyN}h
+              </span>
             </div>
           {/if}
         {:else if openChip === 'dom'}
           <div class="opts">
-            <button class:on={b.dom.mode === 'all'} onclick={() => (b.dom.mode = 'all')}>any</button
-            >
-            <button class:on={b.dom.mode === 'list'} onclick={() => (b.dom.mode = 'list')}
-              >pick days</button
-            >
-            <button class:on={b.dom.mode === 'last'} onclick={() => (b.dom.mode = 'last')}
-              >last day (Quartz)</button
-            >
+            <button class:on={b.dom.mode === 'all'} onclick={() => (b.dom.mode = 'all')}>
+              any
+            </button>
+            <button class:on={b.dom.mode === 'list'} onclick={() => (b.dom.mode = 'list')}>
+              pick days
+            </button>
+            <button class:on={b.dom.mode === 'last'} onclick={() => (b.dom.mode = 'last')}>
+              last day (Quartz)
+            </button>
           </div>
           {#if b.dom.mode === 'list'}
             <div class="grid31">
               {#each Array(31) as _, i}
                 <button
                   class:on={b.dom.list.includes(i + 1)}
-                  onclick={() => (b.dom.list = toggleIn(b.dom.list, i + 1))}>{i + 1}</button
+                  onclick={() => (b.dom.list = toggleIn(b.dom.list, i + 1))}
                 >
+                  {i + 1}
+                </button>
               {/each}
             </div>
           {:else if b.dom.mode === 'last'}
@@ -352,44 +357,49 @@
           {/if}
         {:else if openChip === 'dow'}
           <div class="opts">
-            <button class:on={b.dow.mode === 'all'} onclick={() => (b.dow.mode = 'all')}>any</button
-            >
-            <button class:on={b.dow.mode === 'weekdays'} onclick={() => (b.dow.mode = 'weekdays')}
-              >weekdays</button
-            >
-            <button class:on={b.dow.mode === 'weekends'} onclick={() => (b.dow.mode = 'weekends')}
-              >weekends</button
-            >
-            <button class:on={b.dow.mode === 'list'} onclick={() => (b.dow.mode = 'list')}
-              >pick</button
-            >
+            <button class:on={b.dow.mode === 'all'} onclick={() => (b.dow.mode = 'all')}>
+              any
+            </button>
+            <button class:on={b.dow.mode === 'weekdays'} onclick={() => (b.dow.mode = 'weekdays')}>
+              weekdays
+            </button>
+            <button class:on={b.dow.mode === 'weekends'} onclick={() => (b.dow.mode = 'weekends')}>
+              weekends
+            </button>
+            <button class:on={b.dow.mode === 'list'} onclick={() => (b.dow.mode = 'list')}>
+              pick
+            </button>
           </div>
           {#if b.dow.mode === 'list'}
             <div class="week">
               {#each DAYS as d, i}
                 <button
                   class:on={b.dow.list.includes(i)}
-                  onclick={() => (b.dow.list = toggleIn(b.dow.list, i))}>{d}</button
+                  onclick={() => (b.dow.list = toggleIn(b.dow.list, i))}
                 >
+                  {d}
+                </button>
               {/each}
             </div>
           {/if}
         {:else if openChip === 'month'}
           <div class="opts">
-            <button class:on={b.month.mode === 'all'} onclick={() => (b.month.mode = 'all')}
-              >every month</button
-            >
-            <button class:on={b.month.mode === 'list'} onclick={() => (b.month.mode = 'list')}
-              >pick months</button
-            >
+            <button class:on={b.month.mode === 'all'} onclick={() => (b.month.mode = 'all')}>
+              every month
+            </button>
+            <button class:on={b.month.mode === 'list'} onclick={() => (b.month.mode = 'list')}>
+              pick months
+            </button>
           </div>
           {#if b.month.mode === 'list'}
             <div class="week">
               {#each MONTHS as m, i}
                 <button
                   class:on={b.month.list.includes(i + 1)}
-                  onclick={() => (b.month.list = toggleIn(b.month.list, i + 1))}>{m}</button
+                  onclick={() => (b.month.list = toggleIn(b.month.list, i + 1))}
                 >
+                  {m}
+                </button>
               {/each}
             </div>
           {/if}
@@ -397,9 +407,9 @@
       </div>
     {/if}
 
-    <label class="secs"
-      ><input type="checkbox" bind:checked={seconds} /> add a seconds field (switches to Quartz 6-field)</label
-    >
+    <label class="secs">
+      <input type="checkbox" bind:checked={seconds} /> add a seconds field (switches to Quartz 6-field)
+    </label>
   {/if}
 
   <div class="result">

@@ -97,14 +97,18 @@
             type="button"
             onclick={() => moveUp(index)}
             disabled={index === 0}
-            aria-label="Move up">↑</button
+            aria-label="Move up"
           >
+            ↑
+          </button>
           <button
             type="button"
             onclick={() => moveDown(index)}
             disabled={index === files.length - 1}
-            aria-label="Move down">↓</button
+            aria-label="Move down"
           >
+            ↓
+          </button>
           <button type="button" onclick={() => removeFile(index)} aria-label="Remove">✕</button>
         </div>
       </li>

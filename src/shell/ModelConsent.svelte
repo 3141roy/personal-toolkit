@@ -3,11 +3,15 @@
 
   export let sizeMb;
   export let noun = 'model';
+  export let note = '';
 
   const dispatch = createEventDispatcher();
 </script>
 
 <div class="model-consent" role="dialog" aria-modal="true">
+  {#if note}
+    <p class="note">{note}</p>
+  {/if}
   <p>
     This tool downloads a {sizeMb}MB {noun} and runs it on your device. First time only, then it's cached,
     no repeat downloads.
@@ -31,6 +35,12 @@
     border: 1px solid var(--color-line);
     border-radius: 4px;
     background: rgba(40, 59, 73, 0.05);
+  }
+
+  .note {
+    margin: 0;
+    font-weight: 600;
+    color: var(--color-oxblood);
   }
 
   .warn {

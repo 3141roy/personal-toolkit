@@ -123,9 +123,9 @@
           <div class="page-card-footer">
             <span class="page-label">Page {p.index + 1} · {formatBytes(p.size)}</span>
             <div class="page-card-links">
-              <a href={p.url} download={`page-${p.index + 1}.${extensionFor(format)}`}
-                >{copy.download}</a
-              >
+              <a href={p.url} download={`page-${p.index + 1}.${extensionFor(format)}`}>
+                {copy.download}
+              </a>
               <a href={p.url} target="_blank" rel="noopener">{copy.preview}</a>
             </div>
           </div>

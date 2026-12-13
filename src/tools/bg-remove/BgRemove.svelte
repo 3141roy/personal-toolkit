@@ -8,10 +8,9 @@
   import ImageStage from '../../shell/ImageStage.svelte';
   import UseResultIn from '../../shell/UseResultIn.svelte';
   import { githubUrl } from '../../config/site';
+  import { MODELS } from './bgRemove';
 
-  const MODEL_URL = '/models/u2netp.onnx';
-  const MODEL_SIZE_MB = 4.3;
-
+  let model = $state('general');
   let state = $state('empty');
   let progress = $state(0);
   let error = $state(null);
@@ -35,14 +34,25 @@
     if (!file) return;
     inputFile = file;
     inputUrl = URL.createObjectURL(file);
+    await run();
+  }
+
+  async function run() {
+    if (!inputFile) return;
     resultUrl = null;
     state = 'empty';
+    showConsent = false;
 
-    if (await isCached(MODEL_URL)) {
+    if (await isCached(MODELS[model].url)) {
       start();
     } else {
       showConsent = true;
     }
+  }
+
+  function chooseModel(id) {
+    model = id;
+    run();
   }
 
   function onConsent() {
@@ -63,7 +73,7 @@
 
     runWorkerJob(
       worker,
-      { input: inputFile },
+      { input: inputFile, model },
       {
         onProgress: (percent) => {
           progress = percent;
@@ -88,10 +98,25 @@
 
 <p class="wip-note">
   Under active development, results can be rough. Found a bug or want to help? <a
-    href={`${githubUrl}/issues`}>Open an issue</a
+    href={`${githubUrl}/issues`}
   >
+    Open an issue
+  </a>
   or <a href={`${githubUrl}/pulls`}>send a PR</a>.
 </p>
+
+<fieldset class="model-picker" disabled={state === 'working'}>
+  <legend>{copy.modelLegend}</legend>
+  {#each Object.keys(MODELS) as id (id)}
+    <label>
+      <input type="radio" name="model" checked={model === id} onchange={() => chooseModel(id)} />
+      <span>
+        <strong>{copy.models[id].label}</strong>
+        <small>{MODELS[id].sizeMb}MB. {copy.models[id].detail}</small>
+      </span>
+    </label>
+  {/each}
+</fieldset>
 
 {#if inputFile}
   <ImageStage src={inputUrl} {resultUrl} checker name={inputFile.name} onreset={reset} />
@@ -101,7 +126,8 @@
 
 {#if showConsent}
   <ModelConsent
-    sizeMb={MODEL_SIZE_MB}
+    sizeMb={MODELS[model].sizeMb}
+    note={copy.consentNote}
     on:confirm={onConsent}
     on:cancel={() => (showConsent = false)}
   />
@@ -135,5 +161,37 @@
 
   .wip-note a {
     color: var(--color-oxblood);
+  }
+
+  .model-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.5rem;
+    margin: 0 0 1rem;
+    padding: 0;
+    border: 0;
+    font-size: var(--size-sm);
+  }
+
+  .model-picker legend {
+    padding: 0;
+    margin-bottom: 0.4rem;
+    color: var(--color-muted);
+  }
+
+  .model-picker label {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.4rem;
+    cursor: pointer;
+  }
+
+  .model-picker span {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .model-picker small {
+    color: var(--color-muted);
   }
 </style>

@@ -90,15 +90,19 @@
       class="pill"
       class:on={classicStart}
       aria-pressed={classicStart}
-      onclick={() => (classicStart = !classicStart)}>{copy.classic}</button
+      onclick={() => (classicStart = !classicStart)}
     >
+      {copy.classic}
+    </button>
     <button
       class="pill"
       class:on={htmlOn}
       aria-pressed={htmlOn}
       disabled={unit !== 'paragraphs'}
-      onclick={() => (html = !html)}>{copy.html}</button
+      onclick={() => (html = !html)}
     >
+      {copy.html}
+    </button>
   </div>
 
   <p class="note">{copy.note}</p>

@@ -1,16 +1,22 @@
 import { describe, it, expect } from 'vitest';
 import {
-  computeLetterbox,
+  computeInputBox,
   toModelInput,
   normalizeMask,
+  toAlphaMask,
   compositeAlpha,
-  MODEL_SIZE,
+  MODELS,
+  MAX_INPUT_SIDE,
 } from './bgRemove';
 
-describe('computeLetterbox', () => {
+const general = MODELS.general;
+const portrait = MODELS.portrait;
+
+describe('computeInputBox (letterbox)', () => {
   it('needs no padding for an already-square image at model size', () => {
-    expect(computeLetterbox(320, 320)).toEqual({
-      scale: 1,
+    expect(computeInputBox(general, 320, 320)).toEqual({
+      inputW: 320,
+      inputH: 320,
       padX: 0,
       padY: 0,
       targetW: 320,
@@ -19,7 +25,7 @@ describe('computeLetterbox', () => {
   });
 
   it('pads a wide image on the vertical axis', () => {
-    const box = computeLetterbox(200, 100);
+    const box = computeInputBox(general, 200, 100);
     expect(box.targetW).toBe(320);
     expect(box.targetH).toBe(160);
     expect(box.padX).toBe(0);
@@ -27,7 +33,7 @@ describe('computeLetterbox', () => {
   });
 
   it('pads a tall image on the horizontal axis', () => {
-    const box = computeLetterbox(100, 200);
+    const box = computeInputBox(general, 100, 200);
     expect(box.targetW).toBe(160);
     expect(box.targetH).toBe(320);
     expect(box.padY).toBe(0);
@@ -35,7 +41,7 @@ describe('computeLetterbox', () => {
   });
 
   it('upscales an image smaller than the model input without negative padding', () => {
-    const box = computeLetterbox(50, 50);
+    const box = computeInputBox(general, 50, 50);
     expect(box.targetW).toBe(320);
     expect(box.targetH).toBe(320);
     expect(box.padX).toBe(0);
@@ -43,18 +49,58 @@ describe('computeLetterbox', () => {
   });
 });
 
+describe('computeInputBox (short side)', () => {
+  it('scales the short side to 512 and snaps both sides to multiples of 32', () => {
+    expect(computeInputBox(portrait, 360, 450)).toEqual({
+      inputW: 512,
+      inputH: 640,
+      padX: 0,
+      padY: 0,
+      targetW: 512,
+      targetH: 640,
+    });
+  });
+
+  it('caps the long side for very wide images', () => {
+    const box = computeInputBox(portrait, 6000, 1000);
+    expect(box.inputW).toBe(MAX_INPUT_SIDE);
+    expect(box.inputH % 32).toBe(0);
+    expect(box.inputH).toBeGreaterThanOrEqual(32);
+  });
+
+  it('never snaps a side down to zero', () => {
+    const box = computeInputBox(portrait, 10000, 10);
+    expect(box.inputH).toBe(32);
+  });
+});
+
 describe('toModelInput', () => {
-  it('normalizes a pixel into NCHW layout', () => {
-    const rgba = new Uint8ClampedArray(MODEL_SIZE * MODEL_SIZE * 4);
+  it('normalizes a pixel into NCHW layout with ImageNet stats', () => {
+    const rgba = new Uint8ClampedArray(4 * 4);
     rgba[0] = 255;
-    rgba[1] = 0;
-    rgba[2] = 0;
     rgba[3] = 255;
-    const data = toModelInput(rgba);
-    const pixelCount = MODEL_SIZE * MODEL_SIZE;
+    const data = toModelInput(rgba, general);
     expect(data[0]).toBeCloseTo((1 - 0.485) / 0.229);
-    expect(data[pixelCount]).toBeCloseTo((0 - 0.456) / 0.224);
-    expect(data[pixelCount * 2]).toBeCloseTo((0 - 0.406) / 0.225);
+    expect(data[4]).toBeCloseTo((0 - 0.456) / 0.224);
+    expect(data[8]).toBeCloseTo((0 - 0.406) / 0.225);
+  });
+
+  it('maps pixels to -1..1 for the portrait model', () => {
+    const rgba = new Uint8ClampedArray([255, 0, 255, 255]);
+    expect(Array.from(toModelInput(rgba, portrait))).toEqual([1, -1, 1]);
+  });
+});
+
+describe('toAlphaMask', () => {
+  it('stretches the general model output', () => {
+    const result = Array.from(toAlphaMask(new Float32Array([0.2, 0.6]), general));
+    expect(result[0]).toBeCloseTo(0);
+    expect(result[1]).toBeCloseTo(1);
+  });
+
+  it('keeps the portrait model output as is', () => {
+    const raw = new Float32Array([0.2, 0.6]);
+    expect(toAlphaMask(raw, portrait)).toBe(raw);
   });
 });
 

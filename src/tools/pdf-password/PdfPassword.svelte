@@ -271,13 +271,13 @@
 
 <States {state} {progress} {error}>
   <span slot="empty">{copy.empty}</span>
-  <span slot="working"
-    >{mode === 'lock'
+  <span slot="working">
+    {mode === 'lock'
       ? copy.workingLock
       : mode === 'change'
         ? copy.workingChange
-        : copy.workingUnlock}</span
-  >
+        : copy.workingUnlock}
+  </span>
   <div slot="done">
     <p>
       {resultMode === 'lock'
