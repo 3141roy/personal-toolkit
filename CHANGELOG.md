@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.7.1](https://github.com/3141roy/personal-toolkit/compare/v1.7.0...v1.7.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* add portrait model choice to background removal ([018e9a1](https://github.com/3141roy/personal-toolkit/commit/018e9a17c7826784559d6d4fb4b36797fe9cd1eb))
+* reformat svelte files for prettier-plugin-svelte 4.2 ([e0aa5c6](https://github.com/3141roy/personal-toolkit/commit/e0aa5c66cdea0934675e676d27ffb22a0d8b95e1))
+* update dependencies ([2c9206b](https://github.com/3141roy/personal-toolkit/commit/2c9206beedee8fac8fa84e6c2083111f3f43e4c5))
+
 ## [1.7.0](https://github.com/3141roy/personal-toolkit/compare/v1.6.1...v1.7.0) (2026-10-22)
 
 
