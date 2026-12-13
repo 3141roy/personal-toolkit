@@ -1,23 +1,17 @@
 import * as ort from 'onnxruntime-web/wasm';
 import { loadModel } from '../../lib/model/modelLoader';
-import {
-  MODEL_SIZE,
-  computeLetterbox,
-  toModelInput,
-  normalizeMask,
-  compositeAlpha,
-} from './bgRemove';
+import { MODELS, computeInputBox, toModelInput, toAlphaMask, compositeAlpha } from './bgRemove';
+import type { ModelId } from './bgRemove';
 
 export interface BgRemoveRequest {
   input: Blob;
+  model: ModelId;
 }
 
 export type BgRemoveResponse =
   | { type: 'progress'; percent: number }
   | { type: 'done'; result: Blob }
   | { type: 'error'; message: string };
-
-const MODEL_URL = '/models/u2netp.onnx';
 
 ort.env.wasm.numThreads = 1;
 
@@ -33,39 +27,40 @@ function context2d(canvas: OffscreenCanvas) {
 
 self.onmessage = async (event: MessageEvent<BgRemoveRequest>) => {
   try {
-    const { input } = event.data;
+    const { input, model } = event.data;
+    const spec = MODELS[model];
     post({ type: 'progress', percent: 10 });
 
     const bitmap = await createImageBitmap(input);
     const { width, height } = bitmap;
-    const { padX, padY, targetW, targetH } = computeLetterbox(width, height);
+    const { inputW, inputH, padX, padY, targetW, targetH } = computeInputBox(spec, width, height);
 
-    const inputCanvas = new OffscreenCanvas(MODEL_SIZE, MODEL_SIZE);
+    const inputCanvas = new OffscreenCanvas(inputW, inputH);
     const inputCtx = context2d(inputCanvas);
     inputCtx.drawImage(bitmap, padX, padY, targetW, targetH);
-    const inputPixels = inputCtx.getImageData(0, 0, MODEL_SIZE, MODEL_SIZE).data;
+    const inputPixels = inputCtx.getImageData(0, 0, inputW, inputH).data;
 
     post({ type: 'progress', percent: 25 });
-    const modelBuffer = await loadModel(MODEL_URL);
+    const modelBuffer = await loadModel(spec.url);
     post({ type: 'progress', percent: 55 });
 
     const session = await ort.InferenceSession.create(modelBuffer, {
       executionProviders: ['wasm'],
     });
-    const tensor = new ort.Tensor('float32', toModelInput(inputPixels), [
+    const tensor = new ort.Tensor('float32', toModelInput(inputPixels, spec), [
       1,
       3,
-      MODEL_SIZE,
-      MODEL_SIZE,
+      inputH,
+      inputW,
     ]);
     const results = await session.run({ [session.inputNames[0]]: tensor });
-    const mask = normalizeMask(results[session.outputNames[0]].data as Float32Array);
+    const mask = toAlphaMask(results[session.outputNames[0]].data as Float32Array, spec);
 
     post({ type: 'progress', percent: 80 });
 
-    const maskCanvas = new OffscreenCanvas(MODEL_SIZE, MODEL_SIZE);
+    const maskCanvas = new OffscreenCanvas(inputW, inputH);
     const maskCtx = context2d(maskCanvas);
-    const maskImageData = maskCtx.createImageData(MODEL_SIZE, MODEL_SIZE);
+    const maskImageData = maskCtx.createImageData(inputW, inputH);
     for (let i = 0; i < mask.length; i++) {
       const v = Math.round(mask[i] * 255);
       maskImageData.data[i * 4] = v;

@@ -26,7 +26,11 @@ const manifest: ToolManifest = {
     },
     {
       q: 'Why does it need to download something first?',
-      a: "The background-removal model is about 4MB. Your browser caches it after the first run, so it's a one-time cost.",
+      a: 'The model runs on your device. Anything is about 4MB, Person about 13MB. Your browser caches each after its first run.',
+    },
+    {
+      q: 'Which option should I pick?',
+      a: 'Person for portraits, it keeps hair. Anything for products, pets and objects.',
     },
   ],
 };
