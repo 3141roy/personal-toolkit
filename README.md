@@ -42,6 +42,7 @@ A privacy-first web toolkit - PDF, image, and dev tools that run entirely in the
 - [Rotate & flip](https://bundle.tools/image/rotate/) - turn or mirror an image
 - [Metadata](https://bundle.tools/image/metadata/) - see what's hiding in a photo's EXIF data, then edit, keep or clear it
 - [HEIC to JPG](https://bundle.tools/image/heic-to-jpg/) - turn an iPhone photo into a regular JPG
+- [Remove Background](https://bundle.tools/image/bg-remove/) - cut a photo's background out, after a one-time model download
 - [Bulk](https://bundle.tools/image/bulk/) - resize, compress, or convert many images at once
 
 ### Dev
