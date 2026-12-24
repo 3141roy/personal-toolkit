@@ -50,6 +50,33 @@
     color: var(--color-oxblood);
   }
 
+  .done :global(a[download]:not(li a)),
+  .done :global(a[target='_blank']:not(li a)) {
+    display: inline-block;
+    margin-right: 0.4rem;
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: 4px;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+
+  .done :global(a[download]:not(li a)) {
+    border-color: #8a3324;
+    background-color: #8a3324;
+    color: #f4efe4;
+    font-weight: 600;
+  }
+
+  .done :global(a[target='_blank']:not(li a):hover) {
+    border-color: var(--color-oxblood);
+  }
+
+  .done :global(a[download]:not(li a):hover) {
+    background-color: #742a1d;
+  }
+
   .error {
     background-color: rgba(138, 51, 36, 0.12);
     color: var(--color-ink);
