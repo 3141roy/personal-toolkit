@@ -59,6 +59,7 @@ const manifest: ToolManifest = {
       slug: 'protect-pdf',
       h1: 'Password protect a PDF',
       title: 'Password Protect a PDF - Free, No Upload - Bundle',
+      intro: 'Locked with AES-256. The file and password never leave your device.',
       description:
         'Add a password to a PDF with AES-256. Free, runs entirely in your browser, so the file and the password never leave your device.',
       guide: [
@@ -88,6 +89,7 @@ const manifest: ToolManifest = {
       slug: 'unlock-pdf',
       h1: 'Unlock a PDF',
       title: 'Unlock a PDF - Remove the Password - Free, No Upload - Bundle',
+      intro: 'For PDFs you know the password to. Nothing leaves your device.',
       description:
         'Remove the password from a PDF you can open. Free, runs entirely in your browser, so the file and the password never leave your device.',
       guide: [

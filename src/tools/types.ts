@@ -19,6 +19,7 @@ export interface ToolManifest {
     slug: string;
     h1: string;
     title: string;
+    intro: string;
     description: string;
     note?: string;
     guide?: { heading: string; body: string; link?: { text: string; href: string } }[];

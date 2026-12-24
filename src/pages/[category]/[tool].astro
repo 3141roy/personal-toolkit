@@ -94,7 +94,7 @@ const schema = {
 <AppLayout title={pageTitle} description={pageDescription} activeCategory={tool.category}>
   <Fragment slot="intro">
     <h1>{pageName}</h1>
-    <p>{variant?.description ?? tool.summary}</p>
+    <p>{variant?.intro ?? tool.summary}</p>
   </Fragment>
   <ToolLoader toolId={tool.id} props={loaderProps} client:load />
   <ToolGuide guide={guide} related={related} />
