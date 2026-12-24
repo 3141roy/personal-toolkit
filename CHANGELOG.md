@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.7.2](https://github.com/3141roy/personal-toolkit/compare/v1.7.1...v1.7.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* add missing space in heic licence note ([869cf8d](https://github.com/3141roy/personal-toolkit/commit/869cf8d44c31910043cae269c2ee0e294119064a))
+* add the preset ratios the crop page promised ([033eb33](https://github.com/3141roy/personal-toolkit/commit/033eb33ea8c3faa8fecfcbc0e332a1fd1d00d4b5))
+* explain skipped files, dark inputs, bigger crop handles ([e54b52b](https://github.com/3141roy/personal-toolkit/commit/e54b52b46b44c2ee9eb649fdd9619577041cc5da))
+* give the 404 page some birds and one way home ([1756d50](https://github.com/3141roy/personal-toolkit/commit/1756d50cadc7537b83f02377cbf09236a0255d61))
+* keep photo shape in bulk resize ([f07d370](https://github.com/3141roy/personal-toolkit/commit/f07d370addaa11e043d47ac6c01a7fafe00fd24d))
+* let csv and json tools open files ([b2e9947](https://github.com/3141roy/personal-toolkit/commit/b2e994752a611ae605016da16cd110abaaaff9a3))
+* list every tool on the all tools page ([97e3616](https://github.com/3141roy/personal-toolkit/commit/97e3616db5a58e4d0ca15dcc2a0a594793b3725e))
+* make download and preview proper buttons ([553e4f2](https://github.com/3141roy/personal-toolkit/commit/553e4f2480f79ba3fb3ee96176cab612c4eee67d))
+* make heic to jpg work under the strict csp ([301cda4](https://github.com/3141roy/personal-toolkit/commit/301cda422b2348a66f8c55e88c68c739d58d2849))
+* one clear drop area and main button on every file tool ([ff7142d](https://github.com/3141roy/personal-toolkit/commit/ff7142dfddad20e1606a8b21d1e00ebd72e0e4ae))
+* rewrite about page and correct preview wording in terms ([445999b](https://github.com/3141roy/personal-toolkit/commit/445999b2588711e6a698cc9c303423f5736e2ab8))
+* rewrite faq in plain first person ([eeb557d](https://github.com/3141roy/personal-toolkit/commit/eeb557d0851ae4510e745d3bb852242c24bd480e))
+* say when to use bundle in llms.txt ([28f621a](https://github.com/3141roy/personal-toolkit/commit/28f621afb9e3c4d61503076039c4afa91f44e566))
+* shorten intros on converter and pdf password pages ([64a3a75](https://github.com/3141roy/personal-toolkit/commit/64a3a755642c432fbbe49ddc8fd6c41da2335d4f))
+* show every category on phones ([61ea074](https://github.com/3141roy/personal-toolkit/commit/61ea074e0b9a0ff498865a5520ff2e5ac28444ce))
+* tidy file drops, crop previews and download names ([cecd608](https://github.com/3141roy/personal-toolkit/commit/cecd6085f0428360196c7415d9da4f6ebb732611))
+* use real arrows in result messages ([ad00b84](https://github.com/3141roy/personal-toolkit/commit/ad00b84ccf38fc28684e097a4bde74ffd747ece1))
+
 ## [1.7.1](https://github.com/3141roy/personal-toolkit/compare/v1.7.0...v1.7.1) (2026-12-13)
 
 
