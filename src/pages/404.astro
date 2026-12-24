@@ -1,35 +1,417 @@
 ---
-import AppLayout from '../layouts/AppLayout.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
 import { siteName } from '../config/site';
+
+const flock = ['lead', 'second', 'third'];
+const clouds = ['high', 'low'];
+const wave = `M0 14q60-14 120 0${'t120 0'.repeat(15)}`;
 ---
 
-<AppLayout
+<BaseLayout
   title={`Page not found - Free Private Online Tools | ${siteName}`}
   description="That page isn't here. Everything else still runs on your device."
 >
-  <Fragment slot="intro">
-    <h1>Nothing at this address</h1>
-    <p>Wrong turn, or something moved. The tools are all one click away.</p>
-  </Fragment>
+  <main class="lost">
+    <div class="sky" aria-hidden="true">
+      {
+        clouds.map((name) => (
+          <div class:list={['drift', name]}>
+            <svg class="cloud" viewBox="0 0 120 44">
+              <path d="M14 40a12 12 0 0 1 2-24 20 20 0 0 1 37-6 15 15 0 0 1 27 6 12 12 0 0 1 24 24z" />
+            </svg>
+          </div>
+        ))
+      }
+      {
+        flock.map((name) => (
+          <div class:list={['flight', name]}>
+            <svg class="bird" viewBox="0 0 100 120">
+              <polygon class="wing far" points="40,42 62,42 64,8" />
+              <polygon class="body" points="4,32 34,40 62,38 78,22 94,28 80,33 62,56 36,54" />
+              <path class="fold" d="M34 40 62 56M62 38 80 33" />
+              <polygon class="wing near" points="32,44 60,44 34,4" />
+              {name === 'lead' && (
+                <g class="cargo">
+                  <path class="fold" d="M50 55 36 76M50 55 64 76" />
+                  <rect class="page" x="33" y="76" width="34" height="42" rx="1.5" />
+                  <text x="50" y="93">
+                    404
+                  </text>
+                  <path class="fold" d="M40 101h20M40 108h13" />
+                </g>
+              )}
+            </svg>
+          </div>
+        ))
+      }
+    </div>
+    <h1>This page left your device</h1>
+    <p>Kidding, nothing does, it just doesn't exist</p>
 
-  <p class="links">
-    <a href="/">Back to the workshop</a>
-    <span class="dot">·</span>
-    <a href="/all/">See every tool</a>
-  </p>
-</AppLayout>
+    <a class="home" href="/">Back to Bundle</a>
+
+    <p class="bots">(if you're a bot, you want{' '}<a href="/llms.txt">llms.txt</a>)</p>
+
+    <div class="sea" aria-hidden="true">
+      <div class="sun"></div>
+      <svg class="wave back" viewBox="0 0 1920 120"><path d={`${wave}V120H0z`}></path></svg>
+      <div class="boat">
+        <svg viewBox="0 0 100 64">
+          <polygon class="sail" points="50,4 50,38 26,38"></polygon>
+          <polygon class="sail shade" points="50,4 50,38 74,38"></polygon>
+          <polygon class="hull" points="4,30 26,38 74,38 96,30 78,60 22,60"></polygon>
+          <path class="fold" d="M26 38 50 60 74 38"></path>
+        </svg>
+      </div>
+      <svg class="wave front" viewBox="0 0 1920 120"><path d={`${wave}V120H0z`}></path></svg>
+    </div>
+  </main>
+</BaseLayout>
 
 <style>
-  .links {
-    margin: 1.5rem 0 0;
+  .sky {
+    position: relative;
+    height: 190px;
+    margin: 0 calc(var(--bleed-x) * -1) 1rem;
+    overflow: hidden;
   }
 
-  .links a {
-    color: var(--color-oxblood);
+  .flight {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    animation: cross 28s linear infinite both;
+    animation-delay: -6s;
   }
 
-  .dot {
+  .lead {
+    top: 22px;
+    transform: translateX(45%);
+  }
+
+  .second {
+    top: 6px;
+    transform: translateX(28%);
+    animation-delay: -3.1s;
+  }
+
+  .third {
+    top: 74px;
+    transform: translateX(14%);
+    animation-delay: -1.2s;
+  }
+
+  .bird {
+    display: block;
+    width: 104px;
+    overflow: visible;
+    animation: bob 3.2s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate;
+  }
+
+  .second .bird {
+    width: 58px;
+    animation-duration: 2.7s;
+  }
+
+  .third .bird {
+    width: 44px;
+    animation-duration: 2.3s;
+  }
+
+  .body,
+  .wing,
+  .page {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  .near {
+    fill: var(--color-oxblood);
+  }
+
+  .far {
+    fill: var(--color-line);
+  }
+
+  .fold {
+    fill: none;
+    stroke: var(--color-ink);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+
+  .cargo text {
+    fill: var(--color-oxblood);
+    font-family: var(--font-serif);
+    font-size: 12px;
+    font-weight: 700;
+    text-anchor: middle;
+  }
+
+  .wing {
+    transform-box: view-box;
+    transform-origin: 50px 43px;
+    animation: flap 0.95s ease-in-out infinite alternate;
+  }
+
+  .second .wing {
+    animation-duration: 0.8s;
+  }
+
+  .third .wing {
+    animation-duration: 0.7s;
+  }
+
+  .cargo {
+    transform-box: view-box;
+    transform-origin: 50px 55px;
+    animation: sway 2.8s ease-in-out infinite alternate;
+  }
+
+  .lost {
+    --bleed-x: 3rem;
+    --bleed-y: 3rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: calc(100svh - 10.7rem);
+    padding-bottom: 7rem;
+    text-align: center;
+  }
+
+  .lost h1 {
+    margin-bottom: 0.55rem;
+  }
+
+  .lost h1 + p {
+    margin-bottom: 1.6rem;
     color: var(--color-muted);
-    padding: 0 0.4rem;
+  }
+
+  .home {
+    align-self: center;
+    padding: 0.6rem 1.4rem;
+    border-radius: 4px;
+    background-color: #8a3324;
+    color: #f4efe4;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .home:hover {
+    background-color: #742a1d;
+    color: #f4efe4;
+  }
+
+  .bots {
+    margin-top: 1.1rem;
+    font-family: var(--font-hand);
+    font-size: 1.25rem;
+    color: var(--color-muted);
+    transform: rotate(-1.5deg);
+  }
+
+  .bots a {
+    color: inherit;
+  }
+
+  .drift {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    animation: cross 120s linear infinite both;
+  }
+
+  .high {
+    top: 4px;
+    transform: translateX(62%);
+    animation-delay: -84s;
+  }
+
+  .low {
+    top: 96px;
+    transform: translateX(8%);
+    animation-duration: 160s;
+    animation-delay: -34s;
+  }
+
+  .cloud {
+    display: block;
+    width: 110px;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-line);
+    stroke-width: 2;
+    stroke-linejoin: round;
+  }
+
+  .low .cloud {
+    width: 78px;
+  }
+
+  .sea {
+    position: absolute;
+    right: calc(var(--bleed-x) * -1);
+    bottom: calc(var(--bleed-y) * -1);
+    left: calc(var(--bleed-x) * -1);
+    height: 150px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .wave {
+    position: absolute;
+    left: 0;
+    width: 1920px;
+    height: 120px;
+    stroke: color-mix(in srgb, var(--color-ink-navy) 45%, var(--color-paper));
+    stroke-width: 1.4;
+    animation: roll 16s linear infinite;
+  }
+
+  .back {
+    top: 62px;
+    fill: color-mix(in srgb, var(--color-ink-navy) 12%, var(--color-paper));
+    animation-duration: 24s;
+    animation-direction: reverse;
+  }
+
+  .front {
+    top: 92px;
+    fill: color-mix(in srgb, var(--color-ink-navy) 22%, var(--color-paper));
+  }
+
+  .sun {
+    position: absolute;
+    top: 20px;
+    left: 16%;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background-color: var(--color-oxblood);
+    opacity: 0.8;
+    animation: rise 14s ease-in-out infinite alternate;
+  }
+
+  .boat {
+    position: absolute;
+    top: 50px;
+    left: 70%;
+    width: 78px;
+    animation: wander 22s ease-in-out infinite alternate;
+  }
+
+  .boat svg {
+    display: block;
+    overflow: visible;
+    transform-origin: 50% 90%;
+    animation: rock 4.5s ease-in-out infinite alternate;
+  }
+
+  .sail,
+  .hull {
+    fill: var(--color-paper);
+    stroke: var(--color-ink);
+    stroke-width: 1.8;
+    stroke-linejoin: round;
+  }
+
+  .shade {
+    fill: var(--color-line);
+  }
+
+  @media (max-width: 720px) {
+    .lost {
+      --bleed-x: 1.25rem;
+      --bleed-y: 2rem;
+      min-height: calc(100svh - 3.5rem);
+    }
+  }
+
+  @keyframes cross {
+    from {
+      transform: translateX(-110px);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes roll {
+    to {
+      transform: translateX(-240px);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(10px);
+    }
+    to {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes wander {
+    from {
+      transform: translateX(30px);
+    }
+    to {
+      transform: translateX(-50px);
+    }
+  }
+
+  @keyframes rock {
+    from {
+      transform: translateY(3px) rotate(-4deg);
+    }
+    to {
+      transform: translateY(-3px) rotate(4deg);
+    }
+  }
+
+  @keyframes bob {
+    from {
+      transform: translateY(-4px);
+    }
+    to {
+      transform: translateY(6px);
+    }
+  }
+
+  @keyframes flap {
+    from {
+      transform: scaleY(1);
+    }
+    to {
+      transform: scaleY(-0.45);
+    }
+  }
+
+  @keyframes sway {
+    from {
+      transform: rotate(9deg);
+    }
+    to {
+      transform: rotate(-3deg);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .drift,
+    .wave,
+    .sun,
+    .boat,
+    .boat svg,
+    .flight,
+    .bird,
+    .wing,
+    .cargo {
+      animation: none;
+    }
   }
 </style>
