@@ -90,19 +90,12 @@ const { activeCategory } = Astro.props;
 
     ul {
       display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 0.4rem;
-      scrollbar-width: none;
-    }
-
-    ul::-webkit-scrollbar {
-      display: none;
+      flex-wrap: wrap;
+      gap: 0.2rem 0.4rem;
     }
 
     li {
       margin-bottom: 0;
-      flex-shrink: 0;
     }
   }
 </style>
