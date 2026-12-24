@@ -129,8 +129,9 @@
   <Dropzone
     item={fromLabel || 'photo'}
     formats={fromLabel ? '' : 'JPG, PNG or WebP'}
-    accept={from}
+    accept={from || 'image/*'}
     on:files={handleFiles}
+    explainRejected={false}
     on:rejected={handleRejected}
   />
   {#if wrongFile}

@@ -91,6 +91,7 @@
 <Dropzone
   item="image"
   formats="JPG or PNG, one per page"
+  takes="JPG or PNG"
   loaded={files.length > 0}
   multiple
   accept="image/png,image/jpeg,.png,.jpg,.jpeg"

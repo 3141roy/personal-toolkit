@@ -139,6 +139,12 @@ select {
   padding: 0.5rem;
   border: 1px solid var(--color-line);
   border-radius: 4px;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+input[type='range'] {
+  background-color: transparent;
 }
 
 input:focus,

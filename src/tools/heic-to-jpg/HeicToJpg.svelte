@@ -66,6 +66,7 @@
   loaded={!!inputFile}
   accept="image/heic,image/heif,.heic,.heif"
   on:files={handleFiles}
+  explainRejected={false}
   on:rejected={handleRejected}
 />
 {#if wrongFile}

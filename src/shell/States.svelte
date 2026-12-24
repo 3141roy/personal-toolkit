@@ -6,21 +6,23 @@
   export let error = null;
 </script>
 
-{#if state === 'working'}
-  <div class="state working">
-    <p><slot name="working">Processing...</slot></p>
-    <progress value={progress} max="100"></progress>
-  </div>
-{:else if state === 'done'}
-  <div class="state done">
-    <slot name="done">✓ Done</slot>
-    <VerifyNote />
-  </div>
-{:else if state === 'error'}
-  <div class="state error">
-    <slot name="error">Something went wrong... mind trying again?</slot>
-  </div>
-{/if}
+<div role="status">
+  {#if state === 'working'}
+    <div class="state working">
+      <p><slot name="working">Processing...</slot></p>
+      <progress value={progress} max="100"></progress>
+    </div>
+  {:else if state === 'done'}
+    <div class="state done">
+      <slot name="done">✓ Done</slot>
+      <VerifyNote />
+    </div>
+  {:else if state === 'error'}
+    <div class="state error">
+      <slot name="error">Something went wrong... mind trying again?</slot>
+    </div>
+  {/if}
+</div>
 
 <style>
   .state {

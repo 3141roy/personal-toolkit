@@ -14,6 +14,8 @@
   export let item = 'file';
   export let formats = '';
   export let loaded = false;
+  export let takes = item === 'photo' ? formats : `${item}s`;
+  export let explainRejected = true;
 
   $: mode = loaded ? (multiple ? 'more' : 'change') : multiple ? 'many' : 'one';
   $: chooseLabel = loaded
@@ -24,6 +26,7 @@
 
   let lockedCount = 0;
   let tooMany = false;
+  let skipped = [];
 
   let isDragging = false;
   let inputElement;
@@ -39,6 +42,7 @@
     const rejected = all.filter((f) => !matchesAccept(f, accept));
     let files = accepted;
     lockedCount = 0;
+    skipped = explainRejected ? rejected : [];
     tooMany = !multiple && accepted.length > 1;
     if (tooMany) return;
     if (rejectLocked) {
@@ -135,15 +139,23 @@
   <p class="too-many" role="alert">{sharedCopy.oneFile}</p>
 {/if}
 
+{#if skipped.length > 0}
+  <p class="skipped" role="alert">
+    {sharedCopy.skipped(skipped.length === 1 ? skipped[0].name : `${skipped.length} files`, takes)}
+  </p>
+{/if}
+
 {#if lockedCount > 0}
   <LockedPdfNotice count={lockedCount} />
 {/if}
 
 <style>
-  .too-many {
+  .too-many,
+  .skipped {
     margin: 0.75rem 0 0;
     font-size: var(--size-sm);
     color: var(--color-oxblood);
+    overflow-wrap: anywhere;
   }
 
   .dropzone {

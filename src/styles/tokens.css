@@ -23,6 +23,7 @@
 }
 
 :root {
+  color-scheme: light;
   --color-desk: #e9e3d6;
   --color-paper: #f4efe4;
   --color-ink: #2a2620;
@@ -45,6 +46,7 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
+    color-scheme: dark;
     --color-desk: #14110d;
     --color-paper: #1e1a15;
     --color-ink: #ece5d6;
@@ -58,6 +60,7 @@
 }
 
 :root[data-theme='dark'] {
+  color-scheme: dark;
   --color-desk: #14110d;
   --color-paper: #1e1a15;
   --color-ink: #ece5d6;
@@ -70,6 +73,7 @@
 }
 
 :root[data-theme='light'] {
+  color-scheme: light;
   --color-desk: #e9e3d6;
   --color-paper: #f4efe4;
   --color-ink: #2a2620;

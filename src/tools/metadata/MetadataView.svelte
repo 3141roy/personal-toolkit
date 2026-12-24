@@ -107,7 +107,13 @@
   }
 </script>
 
-<Dropzone item="photo" formats="JPG, PNG or WebP" loaded={!!inputFile} on:files={handleFiles} />
+<Dropzone
+  item="photo"
+  formats="JPG, PNG or WebP"
+  accept="image/*"
+  loaded={!!inputFile}
+  on:files={handleFiles}
+/>
 
 {#if inputFile}
   {#if rows === null}

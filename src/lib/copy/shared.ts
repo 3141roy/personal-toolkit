@@ -6,6 +6,7 @@ export const sharedCopy = {
     "Your browser's blocking canvas access, a fingerprinting-protection setting (Firefox Resist Fingerprinting, Brave Shields, etc). Try allowing it for this site, or a different browser.",
   errorWorkerLoad: "Couldn't load, check your connection and try again.",
   oneFile: 'One file at a time here. Drop just one.',
+  skipped: (name: string, takes: string) => `Skipped ${name}. This one takes ${takes}.`,
   drop: {
     one: (item: string) => `Drop ${withArticle(item)}, paste it, or`,
     many: (item: string) => `Drop ${item}s, paste them, or`,

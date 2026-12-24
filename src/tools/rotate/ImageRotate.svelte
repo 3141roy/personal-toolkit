@@ -108,7 +108,7 @@
 {#if inputFile}
   <ImageStage src={previewUrl} name={inputFile.name} transform={previewTransform} onreset={reset} />
 {:else}
-  <Dropzone item="photo" formats="JPG, PNG or WebP" on:files={handleFiles} />
+  <Dropzone item="photo" formats="JPG, PNG or WebP" accept="image/*" on:files={handleFiles} />
 {/if}
 
 {#if previewUrl}

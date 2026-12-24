@@ -258,7 +258,13 @@
   }
 </script>
 
-<Dropzone item="photo" formats="JPG, PNG or WebP" loaded={!!inputFile} on:files={handleFiles} />
+<Dropzone
+  item="photo"
+  formats="JPG, PNG or WebP"
+  accept="image/*"
+  loaded={!!inputFile}
+  on:files={handleFiles}
+/>
 
 {#if previewUrl}
   <p class="current-size">Current: {inputWidth} × {inputHeight}px, {formatBytes(inputSize)}</p>
@@ -408,6 +414,13 @@
     border: 2px solid var(--color-paper);
     border-radius: 50%;
     touch-action: none;
+  }
+
+  .handle::after {
+    content: '';
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
   }
 
   .handle-tl {
