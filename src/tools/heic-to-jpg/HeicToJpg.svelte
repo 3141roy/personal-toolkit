@@ -61,6 +61,9 @@
 </script>
 
 <Dropzone
+  item={inputFile ? 'photo' : 'iPhone photo'}
+  formats="HEIC or HEIF"
+  loaded={!!inputFile}
   accept="image/heic,image/heif,.heic,.heif"
   on:files={handleFiles}
   on:rejected={handleRejected}
@@ -76,12 +79,13 @@
   <p class="current-size">Current: {formatBytes(inputSize)}</p>
 
   <div class="options">
-    <button onclick={startConvert} disabled={state === 'working'}>{copy.button}</button>
+    <button class:primary={state !== 'done'} onclick={startConvert} disabled={state === 'working'}>
+      {copy.button}
+    </button>
   </div>
 {/if}
 
-<States {state} {progress} {error} loaded={!!inputFile}>
-  <span slot="empty">{copy.empty}</span>
+<States {state} {progress} {error}>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>{copy.done(formatBytes(inputSize), formatBytes(resultSize))}</p>

@@ -79,6 +79,8 @@
 </script>
 
 <Dropzone
+  item="PDF"
+  loaded={!!inputFile}
   accept="application/pdf,.pdf"
   rejectLocked
   on:files={handleFiles}
@@ -93,14 +95,15 @@
       Quality: {quality}%
       <input type="range" bind:value={quality} min="1" max="100" />
     </label>
-    <button onclick={startCompress} disabled={state === 'working'}>{copy.button}</button>
+    <button class:primary={state !== 'done'} onclick={startCompress} disabled={state === 'working'}>
+      {copy.button}
+    </button>
   </div>
 
   <p class="hint">{copy.scopeHint}</p>
 {/if}
 
-<States {state} {progress} {error} loaded={!!inputFile}>
-  <span slot="empty">{copy.empty}</span>
+<States {state} {progress} {error}>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>

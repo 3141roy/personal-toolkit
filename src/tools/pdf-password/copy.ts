@@ -2,7 +2,6 @@ import { sharedCopy } from '../../lib/copy/shared';
 
 export const copy = {
   ...sharedCopy,
-  empty: 'Drop a PDF here.',
   lockLabel: 'Add a password',
   unlockLabel: 'Remove the password',
   changeLabel: 'Change the password',

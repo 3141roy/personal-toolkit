@@ -80,6 +80,8 @@
 </script>
 
 <Dropzone
+  item="PDF"
+  loaded={!!inputFile}
   accept="application/pdf,.pdf"
   rejectLocked
   on:files={handleFiles}
@@ -103,16 +105,17 @@
     {/if}
   </div>
 
-  <button onclick={startExport} disabled={state === 'working'}>{copy.button}</button>
+  <button class:primary={state !== 'done'} onclick={startExport} disabled={state === 'working'}>
+    {copy.button}
+  </button>
 {/if}
 
-<States {state} {progress} {error} loaded={!!inputFile}>
-  <span slot="empty">{copy.empty}</span>
+<States {state} {progress} {error}>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <div class="actions">
       <p>{copy.done(pages.length)}</p>
-      <button type="button" onclick={downloadAll}>{copy.downloadAll}</button>
+      <button type="button" class="primary" onclick={downloadAll}>{copy.downloadAll}</button>
     </div>
     <ul class="page-grid">
       {#each pages as p (p.id)}

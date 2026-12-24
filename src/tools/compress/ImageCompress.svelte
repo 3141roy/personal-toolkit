@@ -107,7 +107,7 @@
 {#if inputFile}
   <ImageStage src={inputUrl} {resultUrl} name={inputFile.name} onreset={reset} />
 {:else}
-  <Dropzone on:files={handleFiles} />
+  <Dropzone item="photo" formats="JPG, PNG or WebP" on:files={handleFiles} />
 {/if}
 
 {#if inputFile}
@@ -138,7 +138,9 @@
         disabled={targetFormat === 'image/png'}
       />
     </label>
-    <button onclick={startCompress} disabled={state === 'working'}>{copy.button}</button>
+    <button class:primary={state !== 'done'} onclick={startCompress} disabled={state === 'working'}>
+      {copy.button}
+    </button>
   </div>
 
   {#if targetFormat === 'image/png'}
@@ -148,8 +150,7 @@
   {/if}
 {/if}
 
-<States {state} {progress} {error} loaded={!!inputFile}>
-  <span slot="empty">{copy.empty}</span>
+<States {state} {progress} {error}>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>{copy.done(formatBytes(inputSize), formatBytes(resultSize))}</p>

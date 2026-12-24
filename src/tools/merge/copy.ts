@@ -2,7 +2,6 @@ import { sharedCopy } from '../../lib/copy/shared';
 
 export const copy = {
   ...sharedCopy,
-  empty: 'Drop PDFs here, add as many as you like.',
   reorderHint: 'reorder with the arrows, first one goes first',
   minHint: 'add at least 2 to merge',
   working: 'stitching pages together on your machine',

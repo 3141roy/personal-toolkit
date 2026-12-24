@@ -115,6 +115,22 @@ button:hover {
   background-color: rgba(212, 207, 189, 0.5);
 }
 
+button.primary {
+  background-color: #8a3324;
+  border-color: #8a3324;
+  color: #f4efe4;
+  font-weight: 600;
+}
+
+button.primary:hover {
+  background-color: #742a1d;
+}
+
+button.primary:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 input,
 textarea,
 select {

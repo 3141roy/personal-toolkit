@@ -2,7 +2,6 @@ import { sharedCopy } from '../../lib/copy/shared';
 
 export const copy = {
   ...sharedCopy,
-  empty: "Drop a photo here, we'll show what it's carrying.",
   working: 'rewriting it on your machine',
   hint: 'Tick what to keep, edit any text, the rest is cleared.',
   selectAll: 'Select all',

@@ -76,6 +76,15 @@ const { title, description, activeCategory } = Astro.props;
     min-width: 0;
   }
 
+  .main > :global(h1) {
+    margin-bottom: 0.55rem;
+  }
+
+  .main > :global(h1 + p) {
+    margin-bottom: 1.6rem;
+    color: var(--color-muted);
+  }
+
   .sidebar {
     border-right: 1px dashed var(--color-line);
     padding-right: 1.5rem;

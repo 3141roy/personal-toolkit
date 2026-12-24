@@ -166,7 +166,7 @@
   }
 </script>
 
-<Dropzone accept="application/pdf,.pdf" on:files={handleFiles} />
+<Dropzone item="PDF" loaded={!!inputFile} accept="application/pdf,.pdf" on:files={handleFiles} />
 
 {#if blocked}
   <p class="field-error" role="alert">
@@ -250,7 +250,7 @@
       <p class="hint">{copy.forgetWarning}</p>
     {/if}
 
-    <button type="submit" disabled={!ready || state === 'working'}>
+    <button type="submit" class:primary={state !== 'done'} disabled={!ready || state === 'working'}>
       {mode === 'lock'
         ? copy.buttonLock
         : mode === 'change'
@@ -269,8 +269,7 @@
   />
 {/if}
 
-<States {state} {progress} {error} loaded={!!inputFile}>
-  <span slot="empty">{copy.empty}</span>
+<States {state} {progress} {error}>
   <span slot="working">
     {mode === 'lock'
       ? copy.workingLock

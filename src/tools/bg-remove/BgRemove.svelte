@@ -122,7 +122,12 @@
 {#if inputFile}
   <ImageStage src={inputUrl} {resultUrl} checker name={inputFile.name} onreset={reset} />
 {:else}
-  <Dropzone accept="image/png,image/jpeg,image/webp" on:files={handleFiles} />
+  <Dropzone
+    item="photo"
+    formats="JPG, PNG or WebP"
+    accept="image/png,image/jpeg,image/webp"
+    on:files={handleFiles}
+  />
 {/if}
 
 {#if showConsent}
@@ -134,8 +139,7 @@
   />
 {/if}
 
-<States {state} {progress} {error} loaded={!!inputFile}>
-  <span slot="empty">{copy.empty}</span>
+<States {state} {progress} {error}>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     {#if resultUrl && inputUrl}

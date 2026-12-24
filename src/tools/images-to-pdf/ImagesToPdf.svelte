@@ -88,7 +88,14 @@
   }
 </script>
 
-<Dropzone multiple accept="image/png,image/jpeg,.png,.jpg,.jpeg" on:files={handleFiles} />
+<Dropzone
+  item="image"
+  formats="JPG or PNG, one per page"
+  loaded={files.length > 0}
+  multiple
+  accept="image/png,image/jpeg,.png,.jpg,.jpeg"
+  on:files={handleFiles}
+/>
 
 {#if files.length > 0}
   <ul class="file-list">
@@ -123,11 +130,12 @@
     <p class="hint">{copy.reorderHint}</p>
   {/if}
 
-  <button onclick={startBuild} disabled={!canBuild}>{copy.button}</button>
+  <button class:primary={state !== 'done'} onclick={startBuild} disabled={!canBuild}>
+    {copy.button}
+  </button>
 {/if}
 
-<States {state} {progress} {error} loaded={files.length > 0}>
-  <span slot="empty">{copy.empty}</span>
+<States {state} {progress} {error}>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>{copy.done(imageCount, formatBytes(resultSize))}</p>

@@ -126,7 +126,13 @@
 {#if inputFile}
   <ImageStage src={inputUrl} {resultUrl} name={inputFile.name} onreset={reset} />
 {:else}
-  <Dropzone accept={from} on:files={handleFiles} on:rejected={handleRejected} />
+  <Dropzone
+    item={fromLabel || 'photo'}
+    formats={fromLabel ? '' : 'JPG, PNG or WebP'}
+    accept={from}
+    on:files={handleFiles}
+    on:rejected={handleRejected}
+  />
   {#if wrongFile}
     <p class="wrong-file" role="alert">
       That's {wrongFile.kind}, {fromLabel
@@ -151,12 +157,13 @@
         {/each}
       </select>
     </label>
-    <button onclick={startConvert} disabled={state === 'working'}>{copy.button}</button>
+    <button class:primary={state !== 'done'} onclick={startConvert} disabled={state === 'working'}>
+      {copy.button}
+    </button>
   </div>
 {/if}
 
-<States {state} {progress} {error} loaded={!!inputFile}>
-  <span slot="empty">{copy.empty}</span>
+<States {state} {progress} {error}>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>{copy.done(extensionFor(targetFormat).toUpperCase())}, {formatBytes(resultSize)}</p>

@@ -154,11 +154,15 @@
   }
 </script>
 
-<Dropzone multiple on:files={handleFiles} />
+<Dropzone
+  item="photo"
+  formats="JPG, PNG or WebP"
+  loaded={files.length > 0}
+  multiple
+  on:files={handleFiles}
+/>
 
-{#if files.length === 0}
-  <p class="hint">{copy.empty}</p>
-{:else}
+{#if files.length > 0}
   <div class="operation-picker">
     <label>
       <input type="radio" bind:group={operation} value="resize" />
@@ -214,9 +218,11 @@
   {/if}
 
   <div class="actions">
-    <button onclick={startAll} disabled={processing}>{copy.button}</button>
+    <button class:primary={doneCount === 0} onclick={startAll} disabled={processing}>
+      {copy.button}
+    </button>
     {#if doneCount > 0}
-      <button type="button" onclick={downloadAll}>{copy.downloadAll}</button>
+      <button type="button" class="primary" onclick={downloadAll}>{copy.downloadAll}</button>
     {/if}
     {#if workingCount > 0}
       <span class="status-line">{copy.working(doneCount, files.length)}</span>
@@ -251,12 +257,6 @@
 {/if}
 
 <style>
-  .hint {
-    color: var(--color-muted);
-    font-size: var(--size-sm);
-    margin: 1rem 0;
-  }
-
   .operation-picker {
     display: flex;
     gap: 1.2rem;

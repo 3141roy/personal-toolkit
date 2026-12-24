@@ -2,7 +2,6 @@ import { sharedCopy } from '../../lib/copy/shared';
 
 export const copy = {
   ...sharedCopy,
-  empty: 'Drop a PDF here, add more to pull pages in from them too.',
   reorderHint: 'drag a page to reorder, or use the arrows, first one goes first',
   minHint: 'keep at least 1 page',
   working: 'rebuilding the PDF on your machine',

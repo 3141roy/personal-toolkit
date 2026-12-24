@@ -45,8 +45,12 @@
   }
 </script>
 
-<Dropzone accept=".md,text/markdown" on:files={handleFiles} />
-<p class="hint">{copy.empty}</p>
+<Dropzone
+  item="Markdown file"
+  formats="Or type and paste text below"
+  accept=".md,text/markdown"
+  on:files={handleFiles}
+/>
 <p class="hint">{copy.sanitized}</p>
 
 <div class="editor">
@@ -54,7 +58,7 @@
   <div class="preview">{@html html}</div>
 </div>
 
-<button onclick={saveAsPdf}>{copy.button}</button>
+<button class="primary" onclick={saveAsPdf}>{copy.button}</button>
 <p class="hint">{copy.hint}</p>
 <VerifyNote />
 

@@ -11,6 +11,16 @@
   export let accept = '';
   export let rejectLocked = false;
   export let multiple = false;
+  export let item = 'file';
+  export let formats = '';
+  export let loaded = false;
+
+  $: mode = loaded ? (multiple ? 'more' : 'change') : multiple ? 'many' : 'one';
+  $: chooseLabel = loaded
+    ? sharedCopy.drop.choose
+    : multiple
+      ? sharedCopy.drop.chooseMany
+      : sharedCopy.drop.chooseOne;
 
   let lockedCount = 0;
   let tooMany = false;
@@ -95,6 +105,7 @@
 <div
   class="dropzone"
   class:dragging={isDragging}
+  class:loaded
   on:click={openPicker}
   on:keydown={handleKeydown}
   on:drop={handleDrop}
@@ -103,7 +114,13 @@
   role="button"
   tabindex="0"
 >
-  <p>Drop files here or click to select</p>
+  <p class="prompt">
+    <span class="with-mouse">{sharedCopy.drop[mode](item)} <u>{chooseLabel}</u></span>
+    <span class="with-touch"><u>{sharedCopy.tap[mode](item)}</u></span>
+  </p>
+  {#if formats && !loaded}
+    <p class="formats">{formats}</p>
+  {/if}
   <input
     bind:this={inputElement}
     type="file"
@@ -130,12 +147,59 @@
   }
 
   .dropzone {
-    border: 2px dashed var(--color-line);
-    border-radius: 4px;
-    padding: 2rem;
+    border: 2px dashed color-mix(in srgb, var(--color-muted) 55%, transparent);
+    border-radius: 8px;
+    padding: 2.7rem 1.5rem;
     text-align: center;
     cursor: pointer;
     transition: background-color 0.2s;
+  }
+
+  .dropzone.loaded {
+    padding: 0.85rem 1.1rem;
+    text-align: left;
+  }
+
+  .prompt {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+  }
+
+  .loaded .prompt {
+    font-family: var(--font-body);
+    font-size: var(--size-base);
+  }
+
+  .prompt u {
+    color: var(--color-oxblood);
+    text-underline-offset: 3px;
+  }
+
+  .formats {
+    margin: 0.5rem 0 0;
+    font-size: var(--size-sm);
+    color: var(--color-muted);
+  }
+
+  .with-touch {
+    display: none;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .with-mouse {
+      display: none;
+    }
+
+    .with-touch {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dropzone:not(.loaded) {
+      padding: 2.1rem 1rem;
+    }
   }
 
   .dropzone.dragging {

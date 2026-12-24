@@ -143,7 +143,15 @@
   }
 </script>
 
-<Dropzone multiple accept="application/pdf,.pdf" rejectLocked on:files={handleFiles} />
+<Dropzone
+  item="PDF"
+  formats="Add more than one to mix their pages"
+  loaded={pages.length > 0}
+  multiple
+  accept="application/pdf,.pdf"
+  rejectLocked
+  on:files={handleFiles}
+/>
 
 {#if pages.length > 0}
   <ul class="page-grid">
@@ -193,11 +201,12 @@
 
   <p class="hint">{pages.length < 1 ? copy.minHint : copy.reorderHint}</p>
 
-  <button onclick={startOrganize} disabled={!canSave}>{copy.button}</button>
+  <button class:primary={state !== 'done'} onclick={startOrganize} disabled={!canSave}>
+    {copy.button}
+  </button>
 {/if}
 
-<States {state} {progress} {error} loaded={pages.length > 0}>
-  <span slot="empty">{copy.empty}</span>
+<States {state} {progress} {error}>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>{copy.done(keptCount, formatBytes(resultSize))}</p>
