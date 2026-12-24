@@ -22,6 +22,10 @@ describe('heicToJpg', () => {
     expect(bitmap.height).toBe(200);
   });
 
+  it('rejects a corrupt file instead of hanging', async () => {
+    await expect(heicToJpg(new Blob(['not a heic']))).rejects.toBeDefined();
+  });
+
   it('reports progress reaching 100', async () => {
     const input = await loadFixture();
     const seen: number[] = [];
