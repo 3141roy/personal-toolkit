@@ -88,7 +88,7 @@
   }
 </script>
 
-<Dropzone accept="image/png,image/jpeg,.png,.jpg,.jpeg" on:files={handleFiles} />
+<Dropzone multiple accept="image/png,image/jpeg,.png,.jpg,.jpeg" on:files={handleFiles} />
 
 {#if files.length > 0}
   <ul class="file-list">
@@ -126,7 +126,7 @@
   <button onclick={startBuild} disabled={!canBuild}>{copy.button}</button>
 {/if}
 
-<States {state} {progress} {error}>
+<States {state} {progress} {error} loaded={files.length > 0}>
   <span slot="empty">{copy.empty}</span>
   <span slot="working">{copy.working}</span>
   <div slot="done">

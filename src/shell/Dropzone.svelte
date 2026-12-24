@@ -3,13 +3,16 @@
   import { take } from '../lib/handoff';
   import { looksEncrypted } from '../lib/pdf/looksEncrypted';
   import LockedPdfNotice from './LockedPdfNotice.svelte';
+  import { sharedCopy } from '../lib/copy/shared';
 
   const dispatch = createEventDispatcher();
 
   export let accept = '';
   export let rejectLocked = false;
+  export let multiple = false;
 
   let lockedCount = 0;
+  let tooMany = false;
 
   let isDragging = false;
   let inputElement;
@@ -39,6 +42,8 @@
     const rejected = all.filter((f) => !matchesAccept(f));
     let files = accepted;
     lockedCount = 0;
+    tooMany = !multiple && accepted.length > 1;
+    if (tooMany) return;
     if (rejectLocked) {
       const flags = await Promise.all(accepted.map(isLockedPdf));
       files = accepted.filter((_, i) => !flags[i]);
@@ -115,18 +120,28 @@
   <input
     bind:this={inputElement}
     type="file"
-    multiple
+    {multiple}
     {accept}
     on:change={handleInputChange}
     style="display: none"
   />
 </div>
 
+{#if tooMany}
+  <p class="too-many" role="alert">{sharedCopy.oneFile}</p>
+{/if}
+
 {#if lockedCount > 0}
   <LockedPdfNotice count={lockedCount} />
 {/if}
 
 <style>
+  .too-many {
+    margin: 0.75rem 0 0;
+    font-size: var(--size-sm);
+    color: var(--color-oxblood);
+  }
+
   .dropzone {
     border: 2px dashed var(--color-line);
     border-radius: 4px;

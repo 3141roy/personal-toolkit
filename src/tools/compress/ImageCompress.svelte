@@ -148,7 +148,7 @@
   {/if}
 {/if}
 
-<States {state} {progress} {error}>
+<States {state} {progress} {error} loaded={!!inputFile}>
   <span slot="empty">{copy.empty}</span>
   <span slot="working">{copy.working}</span>
   <div slot="done">

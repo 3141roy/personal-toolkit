@@ -154,7 +154,7 @@
   }
 </script>
 
-<Dropzone on:files={handleFiles} />
+<Dropzone multiple on:files={handleFiles} />
 
 {#if files.length === 0}
   <p class="hint">{copy.empty}</p>

@@ -94,6 +94,11 @@ pre {
   margin: 0 0 1rem 0;
 }
 
+input,
+progress {
+  accent-color: var(--color-oxblood);
+}
+
 button {
   font-family: var(--font-body);
   font-size: var(--size-base);

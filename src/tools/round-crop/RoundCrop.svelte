@@ -27,6 +27,7 @@
   let dragStartPointer = { x: 0, y: 0 };
   let dragStartRect = { x: 0, y: 0, size: 0 };
 
+  let downloadName = $derived(`rounded-${inputFile?.name?.replace(/\.[^.]+$/, '')}.png`);
   let scale = $derived(displayWidth ? inputWidth / displayWidth : 1);
   let dispX = $derived(x / scale);
   let dispY = $derived(y / scale);
@@ -242,16 +243,16 @@
   </div>
 {/if}
 
-<States {state} {progress} {error}>
+<States {state} {progress} {error} loaded={!!inputFile}>
   <span slot="empty">{copy.empty}</span>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>{copy.done}</p>
     {#if resultUrl}
-      <a href={resultUrl} download={`rounded-${inputFile?.name}`}>Grab it</a>
+      <a href={resultUrl} download={downloadName}>Grab it</a>
       <a href={resultUrl} target="_blank" rel="noopener">{copy.preview}</a>
       <div>
-        <UseResultIn blob={resultBlob} name={`rounded-${inputFile?.name}`} from="round-crop" />
+        <UseResultIn blob={resultBlob} name={downloadName} from="round-crop" />
       </div>
     {/if}
   </div>
@@ -287,6 +288,7 @@
   .crop-stage img {
     display: block;
     max-width: 100%;
+    max-height: 520px;
     height: auto;
     user-select: none;
     -webkit-user-drag: none;

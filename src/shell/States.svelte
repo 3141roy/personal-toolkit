@@ -4,12 +4,15 @@
   export let state = 'empty';
   export let progress = 0;
   export let error = null;
+  export let loaded = false;
 </script>
 
 {#if state === 'empty'}
-  <div class="state empty">
-    <slot name="empty">Ready for input</slot>
-  </div>
+  {#if !loaded}
+    <div class="state empty">
+      <slot name="empty">Ready for input</slot>
+    </div>
+  {/if}
 {:else if state === 'working'}
   <div class="state working">
     <p><slot name="working">Processing...</slot></p>

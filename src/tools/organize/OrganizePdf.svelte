@@ -143,7 +143,7 @@
   }
 </script>
 
-<Dropzone accept="application/pdf,.pdf" rejectLocked on:files={handleFiles} />
+<Dropzone multiple accept="application/pdf,.pdf" rejectLocked on:files={handleFiles} />
 
 {#if pages.length > 0}
   <ul class="page-grid">
@@ -196,7 +196,7 @@
   <button onclick={startOrganize} disabled={!canSave}>{copy.button}</button>
 {/if}
 
-<States {state} {progress} {error}>
+<States {state} {progress} {error} loaded={pages.length > 0}>
   <span slot="empty">{copy.empty}</span>
   <span slot="working">{copy.working}</span>
   <div slot="done">
