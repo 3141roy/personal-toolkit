@@ -3,6 +3,7 @@
   import UseResultIn from '../../shell/UseResultIn.svelte';
   import States from '../../shell/States.svelte';
   import { runWorkerJob } from '../../lib/workers/runWorkerJob';
+  import { boxFromAnchor, largestBox, ratioPresets } from './cropRatio';
   import { copy } from './copy';
 
   let state = $state('empty');
@@ -20,6 +21,8 @@
   let y = $state(0);
   let width = $state(0);
   let height = $state(0);
+  let presetId = $state('free');
+  let ratio = $derived(ratioPresets.find((p) => p.id === presetId).ratio);
   let resultUrl = $state(null);
   let resultBlob = $state(null);
   let resultSize = $state(0);
@@ -62,11 +65,32 @@
     displayWidth = img.clientWidth;
     displayHeight = img.clientHeight;
 
+    if (ratio) {
+      setRect(largestBox(ratio, inputWidth, inputHeight));
+      return;
+    }
+
     const margin = 0.15;
     x = inputWidth * margin;
     y = inputHeight * margin;
     width = inputWidth * (1 - margin * 2);
     height = inputHeight * (1 - margin * 2);
+  }
+
+  function setRect(rect) {
+    ({ x, y, width, height } = rect);
+  }
+
+  function choosePreset(id) {
+    presetId = id;
+    if (ratio) setRect(largestBox(ratio, inputWidth, inputHeight));
+  }
+
+  function onSizeInput(side, e) {
+    const value = e.target.valueAsNumber;
+    if (!ratio || !(value > 0)) return;
+    const wanted = side === 'width' ? value : value * ratio;
+    setRect(boxFromAnchor({ x, y }, { x: x + wanted, y }, ratio, inputWidth, inputHeight));
   }
 
   function formatBytes(bytes) {
@@ -121,6 +145,18 @@
       const startY = dragStartPointer.y * scaleY;
       const curX = clamp(p.x * scaleX, 0, inputWidth);
       const curY = clamp(p.y * scaleY, 0, inputHeight);
+      if (ratio) {
+        setRect(
+          boxFromAnchor(
+            { x: startX, y: startY },
+            { x: curX, y: curY },
+            ratio,
+            inputWidth,
+            inputHeight,
+          ),
+        );
+        return;
+      }
       x = Math.min(startX, curX);
       y = Math.min(startY, curY);
       width = Math.abs(curX - startX);
@@ -135,6 +171,24 @@
       const dx = (p.x - dragStartPointer.x) * scaleX;
       const dy = (p.y - dragStartPointer.y) * scaleY;
       const { x: sx, y: sy, width: sw, height: sh } = dragStartRect;
+
+      if (ratio) {
+        const left = handle.includes('l');
+        const top = handle.includes('t');
+        setRect(
+          boxFromAnchor(
+            { x: left ? sx + sw : sx, y: top ? sy + sh : sy },
+            {
+              x: left ? Math.min(sx + dx, sx + sw - 10) : Math.max(sx + sw + dx, sx + 10),
+              y: top ? Math.min(sy + dy, sy + sh - 10) : Math.max(sy + sh + dy, sy + 10),
+            },
+            ratio,
+            inputWidth,
+            inputHeight,
+          ),
+        );
+        return;
+      }
 
       if (handle.includes('l')) {
         const newX = clamp(sx + dx, 0, sx + sw - 10);
@@ -209,6 +263,19 @@
 {#if previewUrl}
   <p class="current-size">Current: {inputWidth} × {inputHeight}px, {formatBytes(inputSize)}</p>
 
+  <div class="ratio-picker" role="group" aria-label={copy.ratioLabel}>
+    {#each ratioPresets as preset (preset.id)}
+      <button
+        type="button"
+        class:active={presetId === preset.id}
+        aria-pressed={presetId === preset.id}
+        onclick={() => choosePreset(preset.id)}
+      >
+        {preset.label}
+      </button>
+    {/each}
+  </div>
+
   <!-- svelte-ignore a11y_no_static_element_interactions -->
   <div
     class="crop-stage"
@@ -245,11 +312,23 @@
     </label>
     <label>
       Width
-      <input type="number" bind:value={width} min="1" max={inputWidth} />
+      <input
+        type="number"
+        bind:value={width}
+        min="1"
+        max={inputWidth}
+        onchange={(e) => onSizeInput('width', e)}
+      />
     </label>
     <label>
       Height
-      <input type="number" bind:value={height} min="1" max={inputHeight} />
+      <input
+        type="number"
+        bind:value={height}
+        min="1"
+        max={inputHeight}
+        onchange={(e) => onSizeInput('height', e)}
+      />
     </label>
     <button onclick={startCrop} disabled={state === 'working'}>{copy.button}</button>
   </div>
@@ -275,6 +354,22 @@
     font-size: 1.05rem;
     color: var(--color-muted);
     margin: 0.75rem 0 0;
+  }
+
+  .ratio-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+  }
+
+  .ratio-picker button {
+    font-size: var(--size-sm);
+  }
+
+  .ratio-picker button.active {
+    border-color: var(--color-oxblood);
+    color: var(--color-oxblood);
   }
 
   .crop-stage {

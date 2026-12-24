@@ -23,7 +23,7 @@ Any page on this site also serves as clean markdown to a request with `Accept: t
 - [Resize Image](https://bundle.tools/image/resize/): shrink or enlarge an image, in px or %
 - [Compress Image](https://bundle.tools/image/compress/): shrink an image to a smaller file size
 - [Convert Image](https://bundle.tools/image/convert/): change an image between PNG, JPEG, and WebP
-- [Crop Image](https://bundle.tools/image/crop/): trim an image down to a region
+- [Crop Image](https://bundle.tools/image/crop/): trim an image freely or to a set ratio
 - [Round Crop Image](https://bundle.tools/image/round-crop/): crop a photo into a circle or square for profile pictures
 - [Rotate & Flip Image](https://bundle.tools/image/rotate/): turn or mirror an image
 - [Image Metadata](https://bundle.tools/image/metadata/): see what's hiding in a photo's metadata, then edit, keep or clear it
