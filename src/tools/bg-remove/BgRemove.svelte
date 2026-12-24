@@ -16,6 +16,7 @@
   let error = $state(null);
   let workerLoadFailed = $state(false);
   let inputFile = $state(null);
+  let downloadName = $derived(`no-bg-${inputFile?.name?.replace(/\.[^.]+$/, '') ?? 'image'}.png`);
   let inputUrl = $state(null);
   let resultUrl = $state(null);
   let resultBlob = $state(null);
@@ -121,7 +122,12 @@
 {#if inputFile}
   <ImageStage src={inputUrl} {resultUrl} checker name={inputFile.name} onreset={reset} />
 {:else}
-  <Dropzone accept="image/png,image/jpeg,image/webp" on:files={handleFiles} />
+  <Dropzone
+    item="photo"
+    formats="JPG, PNG or WebP"
+    accept="image/png,image/jpeg,image/webp"
+    on:files={handleFiles}
+  />
 {/if}
 
 {#if showConsent}
@@ -134,17 +140,12 @@
 {/if}
 
 <States {state} {progress} {error}>
-  <span slot="empty">{copy.empty}</span>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     {#if resultUrl && inputUrl}
-      <a href={resultUrl} download={`no-bg-${inputFile?.name ?? 'image'}.png`}>{copy.download}</a>
+      <a href={resultUrl} download={downloadName}>{copy.download}</a>
       <div>
-        <UseResultIn
-          blob={resultBlob}
-          name={`no-bg-${inputFile?.name ?? 'image'}.png`}
-          from="bg-remove"
-        />
+        <UseResultIn blob={resultBlob} name={downloadName} from="bg-remove" />
       </div>
     {/if}
   </div>

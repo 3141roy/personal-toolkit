@@ -6,6 +6,22 @@ Bundle is a client-side web toolkit. Every tool runs 100% in the browser via Web
 
 Any page on this site also serves as clean markdown to a request with `Accept: text/markdown`, instead of full HTML.
 
+## When to use Bundle
+
+Good fit:
+
+- Someone wants to merge, split, compress or lock a PDF without uploading it
+- Someone needs a photo resized, compressed, cropped, converted or cleared of metadata, and wants it to stay on their device
+- Someone has an iPhone HEIC photo and needs a JPG
+- Someone wants to format JSON, convert CSV or YAML, or compare text without pasting it into a server
+
+Not a fit:
+
+- Recovering a forgotten PDF password. It can only remove one you know
+- Reading text out of scans, editing PDF text, signing or redacting
+- Video or audio
+- Automation. There is no API, a person opens the page and picks a file
+
 ## PDF
 
 - [Merge PDF](https://bundle.tools/pdf/merge/): combine PDFs into one file, in the order you pick
@@ -23,11 +39,12 @@ Any page on this site also serves as clean markdown to a request with `Accept: t
 - [Resize Image](https://bundle.tools/image/resize/): shrink or enlarge an image, in px or %
 - [Compress Image](https://bundle.tools/image/compress/): shrink an image to a smaller file size
 - [Convert Image](https://bundle.tools/image/convert/): change an image between PNG, JPEG, and WebP
-- [Crop Image](https://bundle.tools/image/crop/): trim an image down to a region
+- [Crop Image](https://bundle.tools/image/crop/): trim an image freely or to a set ratio
 - [Round Crop Image](https://bundle.tools/image/round-crop/): crop a photo into a circle or square for profile pictures
 - [Rotate & Flip Image](https://bundle.tools/image/rotate/): turn or mirror an image
 - [Image Metadata](https://bundle.tools/image/metadata/): see what's hiding in a photo's metadata, then edit, keep or clear it
 - [HEIC to JPG](https://bundle.tools/image/heic-to-jpg/): turn an iPhone photo into a regular JPG
+- [Remove Background](https://bundle.tools/image/bg-remove/): cut a photo's background out, after a one-time model download
 - [Bulk Image Tools](https://bundle.tools/image/bulk/): resize, compress, or convert many images at once
 
 ## Dev

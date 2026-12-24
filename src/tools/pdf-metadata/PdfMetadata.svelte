@@ -107,7 +107,13 @@
   }
 </script>
 
-<Dropzone accept="application/pdf,.pdf" rejectLocked on:files={handleFiles} />
+<Dropzone
+  item="PDF"
+  loaded={!!inputFile}
+  accept="application/pdf,.pdf"
+  rejectLocked
+  on:files={handleFiles}
+/>
 
 {#if inputFile}
   {#if found === 0}
@@ -156,12 +162,13 @@
   <p class="disclaimer">{copy.disclaimer}</p>
 
   <div class="options">
-    <button onclick={startSave} disabled={state === 'working'}>{copy.button}</button>
+    <button class:primary={state !== 'done'} onclick={startSave} disabled={state === 'working'}>
+      {copy.button}
+    </button>
   </div>
 {/if}
 
 <States {state} {progress} {error}>
-  <span slot="empty">{copy.empty}</span>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>{copy.done(summary.cleared, summary.kept, summary.edited)}</p>

@@ -1,5 +1,6 @@
 <script>
   import JsonTree from './jsonTree.svelte';
+  import TextInput from '../../shell/TextInput.svelte';
   import VerifyNote from '../../shell/VerifyNote.svelte';
   import { copy } from './copy';
   import { formatJson, minifyJson, validateJson, parseJsonSafe } from './jsonFormat';
@@ -44,10 +45,12 @@
 </script>
 
 <div class="json-tool">
-  <label class="input-label">
-    Input
-    <textarea bind:value={input} placeholder={copy.empty} spellcheck="false"></textarea>
-  </label>
+  <TextInput
+    bind:value={input}
+    accept=".json,.txt,application/json"
+    placeholder={copy.empty}
+    onfile={() => (output = '')}
+  />
 
   {#if validation}
     <p class="validation" class:invalid={!validation.valid}>
@@ -81,26 +84,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-  }
-
-  .input-label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    font-size: var(--size-sm);
-    color: var(--color-muted);
-  }
-
-  textarea {
-    font-family: monospace;
-    font-size: var(--size-sm);
-    padding: 0.75rem;
-    min-height: 160px;
-    resize: vertical;
-    border: 1px solid var(--color-line);
-    border-radius: 4px;
-    background: var(--color-paper);
-    color: var(--color-ink);
   }
 
   .validation {

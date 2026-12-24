@@ -84,7 +84,15 @@
   }
 </script>
 
-<Dropzone accept="application/pdf,.pdf" rejectLocked on:files={handleFiles} />
+<Dropzone
+  item="PDF"
+  formats="Two or more, in any order"
+  loaded={files.length > 0}
+  multiple
+  accept="application/pdf,.pdf"
+  rejectLocked
+  on:files={handleFiles}
+/>
 
 {#if files.length > 0}
   <ul class="file-list">
@@ -117,11 +125,12 @@
 
   <p class="hint">{files.length < 2 ? copy.minHint : copy.reorderHint}</p>
 
-  <button onclick={startMerge} disabled={!canMerge}>{copy.button}</button>
+  <button class:primary={state !== 'done'} onclick={startMerge} disabled={!canMerge}>
+    {copy.button}
+  </button>
 {/if}
 
 <States {state} {progress} {error}>
-  <span slot="empty">{copy.empty}</span>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>{copy.done(mergedCount, formatBytes(resultSize))}</p>

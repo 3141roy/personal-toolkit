@@ -121,6 +121,8 @@
 </script>
 
 <Dropzone
+  item="PDF"
+  loaded={!!inputFile}
   accept="application/pdf,.pdf"
   rejectLocked
   on:files={handleFiles}
@@ -159,20 +161,21 @@
       </div>
     {/if}
 
-    <button onclick={startSplit} disabled={state === 'working'}>{copy.button}</button>
+    <button class:primary={state !== 'done'} onclick={startSplit} disabled={state === 'working'}>
+      {copy.button}
+    </button>
   {:else}
     <p class="hint">{copy.error}</p>
   {/if}
 {/if}
 
 <States {state} {progress} {error}>
-  <span slot="empty">{copy.empty}</span>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>
       {copy.done(results.length)}
       {#if results.length > 1}
-        <button type="button" onclick={downloadAll}>{copy.downloadAll}</button>
+        <button type="button" class="primary" onclick={downloadAll}>{copy.downloadAll}</button>
       {/if}
     </p>
     <ul class="file-list">

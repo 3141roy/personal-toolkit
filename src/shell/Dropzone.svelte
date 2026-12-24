@@ -1,32 +1,35 @@
 <script>
   import { createEventDispatcher, onMount } from 'svelte';
   import { take } from '../lib/handoff';
+  import { matchesAccept } from '../lib/matchesAccept';
   import { looksEncrypted } from '../lib/pdf/looksEncrypted';
   import LockedPdfNotice from './LockedPdfNotice.svelte';
+  import { sharedCopy } from '../lib/copy/shared';
 
   const dispatch = createEventDispatcher();
 
   export let accept = '';
   export let rejectLocked = false;
+  export let multiple = false;
+  export let item = 'file';
+  export let formats = '';
+  export let loaded = false;
+  export let takes = item === 'photo' ? formats : `${item}s`;
+  export let explainRejected = true;
+
+  $: mode = loaded ? (multiple ? 'more' : 'change') : multiple ? 'many' : 'one';
+  $: chooseLabel = loaded
+    ? sharedCopy.drop.choose
+    : multiple
+      ? sharedCopy.drop.chooseMany
+      : sharedCopy.drop.chooseOne;
 
   let lockedCount = 0;
+  let tooMany = false;
+  let skipped = [];
 
   let isDragging = false;
   let inputElement;
-
-  function matchesAccept(file) {
-    if (!accept) return true;
-    const name = file.name.toLowerCase();
-    const type = file.type.toLowerCase();
-    return accept
-      .split(',')
-      .map((p) => p.trim().toLowerCase())
-      .some((pattern) => {
-        if (pattern.startsWith('.')) return name.endsWith(pattern);
-        if (pattern.endsWith('/*')) return type.startsWith(pattern.slice(0, -1));
-        return type === pattern;
-      });
-  }
 
   async function isLockedPdf(file) {
     const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
@@ -35,10 +38,13 @@
 
   async function handleFiles(fileList) {
     const all = Array.from(fileList);
-    const accepted = all.filter(matchesAccept);
-    const rejected = all.filter((f) => !matchesAccept(f));
+    const accepted = all.filter((f) => matchesAccept(f, accept));
+    const rejected = all.filter((f) => !matchesAccept(f, accept));
     let files = accepted;
     lockedCount = 0;
+    skipped = explainRejected ? rejected : [];
+    tooMany = !multiple && accepted.length > 1;
+    if (tooMany) return;
     if (rejectLocked) {
       const flags = await Promise.all(accepted.map(isLockedPdf));
       files = accepted.filter((_, i) => !flags[i]);
@@ -103,6 +109,7 @@
 <div
   class="dropzone"
   class:dragging={isDragging}
+  class:loaded
   on:click={openPicker}
   on:keydown={handleKeydown}
   on:drop={handleDrop}
@@ -111,29 +118,100 @@
   role="button"
   tabindex="0"
 >
-  <p>Drop files here or click to select</p>
+  <p class="prompt">
+    <span class="with-mouse">{sharedCopy.drop[mode](item)} <u>{chooseLabel}</u></span>
+    <span class="with-touch"><u>{sharedCopy.tap[mode](item)}</u></span>
+  </p>
+  {#if formats && !loaded}
+    <p class="formats">{formats}</p>
+  {/if}
   <input
     bind:this={inputElement}
     type="file"
-    multiple
+    {multiple}
     {accept}
     on:change={handleInputChange}
     style="display: none"
   />
 </div>
 
+{#if tooMany}
+  <p class="too-many" role="alert">{sharedCopy.oneFile}</p>
+{/if}
+
+{#if skipped.length > 0}
+  <p class="skipped" role="alert">
+    {sharedCopy.skipped(skipped.length === 1 ? skipped[0].name : `${skipped.length} files`, takes)}
+  </p>
+{/if}
+
 {#if lockedCount > 0}
   <LockedPdfNotice count={lockedCount} />
 {/if}
 
 <style>
+  .too-many,
+  .skipped {
+    margin: 0.75rem 0 0;
+    font-size: var(--size-sm);
+    color: var(--color-oxblood);
+    overflow-wrap: anywhere;
+  }
+
   .dropzone {
-    border: 2px dashed var(--color-line);
-    border-radius: 4px;
-    padding: 2rem;
+    border: 2px dashed color-mix(in srgb, var(--color-muted) 55%, transparent);
+    border-radius: 8px;
+    padding: 2.7rem 1.5rem;
     text-align: center;
     cursor: pointer;
     transition: background-color 0.2s;
+  }
+
+  .dropzone.loaded {
+    padding: 0.85rem 1.1rem;
+    text-align: left;
+  }
+
+  .prompt {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+  }
+
+  .loaded .prompt {
+    font-family: var(--font-body);
+    font-size: var(--size-base);
+  }
+
+  .prompt u {
+    color: var(--color-oxblood);
+    text-underline-offset: 3px;
+  }
+
+  .formats {
+    margin: 0.5rem 0 0;
+    font-size: var(--size-sm);
+    color: var(--color-muted);
+  }
+
+  .with-touch {
+    display: none;
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    .with-mouse {
+      display: none;
+    }
+
+    .with-touch {
+      display: inline;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .dropzone:not(.loaded) {
+      padding: 2.1rem 1rem;
+    }
   }
 
   .dropzone.dragging {

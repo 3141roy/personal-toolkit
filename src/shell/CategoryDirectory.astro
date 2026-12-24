@@ -2,12 +2,17 @@
 import ToolGrid from './ToolGrid.astro';
 import { byCategory } from '../tools/registry';
 import { categories } from '../config/site';
+
+interface Props {
+  cap?: number;
+}
+
+const { cap = Infinity } = Astro.props;
 ---
 
 {
   categories.map((category) => {
     const catTools = byCategory(category.id);
-    const cap = 8;
     const shown = catTools.slice(0, cap);
     const overflow = catTools.length - shown.length;
     return (

@@ -2,7 +2,6 @@ import { sharedCopy } from '../../lib/copy/shared';
 
 export const copy = {
   ...sharedCopy,
-  empty: 'Drop a PDF here.',
   everyPageLabel: 'Every page, one file each',
   rangesLabel: 'Custom ranges',
   rangesPlaceholder: 'e.g. 1-3, 5, 8-10',

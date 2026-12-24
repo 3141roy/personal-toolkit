@@ -12,7 +12,7 @@ const manifest: ToolManifest = {
   seo: {
     title: 'CSV Stats - Column Types, Nulls & Unique Counts - Bundle',
     description:
-      "Drop a CSV to see row and column counts, each column's inferred type, empty-cell count, and unique values. Free, in your browser, nothing uploaded.",
+      "Paste or drop a CSV to see row and column counts, each column's inferred type, empty-cell count, and unique values. Free, in your browser, nothing uploaded.",
   },
   related: [
     { id: 'json-csv', anchor: 'Convert CSV to JSON' },

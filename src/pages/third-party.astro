@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import DocLayout from '../layouts/DocLayout.astro';
 import { siteName } from '../config/site';
 import pkg from '../../package.json';
+import gplText from '../licences/gpl-3.0.txt?raw';
 
 const BUILD_ONLY = new Set([
   '@astrojs/check',
@@ -73,7 +74,7 @@ const packages = [
   title={`Third-party Licences - Open Source Libraries Used | ${siteName}`}
   description={`The open source packages ${siteName} ships to your browser, and their licences. Every library behind the PDF, image, dev and text tools, listed in full.`}
   heading="Third-party licences"
-  updated="Last updated October 2026"
+  updated="Last updated December 2026"
 >
   <Fragment slot="lead">
     The tools here run on other people's work. These packages are part of what your browser
@@ -105,6 +106,12 @@ const packages = [
       Independent JPEG Group notices inside the compiled WebAssembly it ships.
     </p>
     <p class="aside">
+      The HEIC decoder (heic-to) bundles <a href="https://github.com/strukturag/libheif">libheif</a
+      >{' '}
+      and <a href="https://github.com/strukturag/libde265">libde265</a> (both LGPL-3.0), compiled to JavaScript.
+      LGPL-3.0 builds on <a href="#gpl-3-0">GPL-3.0</a>, included at the end.
+    </p>
+    <p class="aside">
       Remove Background downloads one of two models: U²-Net-P (Apache-2.0, Qin et al.) for general
       photos, or MODNet (Apache-2.0, Ke et al.) for portraits.
     </p>
@@ -123,6 +130,15 @@ const packages = [
       </section>
     ))
   }
+
+  <section id="gpl-3-0">
+    <h2>GPL-3.0</h2>
+    <p>Referenced by the LGPL-3.0 licence of heic-to, libheif and libde265.</p>
+    <details>
+      <summary>Licence text</summary>
+      <pre>{gplText}</pre>
+    </details>
+  </section>
 </DocLayout>
 
 <style>

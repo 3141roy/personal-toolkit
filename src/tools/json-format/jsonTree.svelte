@@ -1,7 +1,12 @@
 <script>
+  import { copy } from './copy';
+
+  const PAGE = 100;
+
   let { value, label = null, depth = 0 } = $props();
 
   let expanded = $state(depth < 2);
+  let limit = $state(PAGE);
   let isArray = $derived(Array.isArray(value));
   let isObject = $derived(value !== null && typeof value === 'object' && !isArray);
   let isExpandable = $derived(isArray || isObject);
@@ -31,9 +36,14 @@
   </div>
   {#if isExpandable && expanded}
     <div class="children">
-      {#each entries as [k, v] (k)}
+      {#each entries.slice(0, limit) as [k, v] (k)}
         <svelte:self value={v} label={k} depth={depth + 1} />
       {/each}
+      {#if entries.length > limit}
+        <button type="button" class="more" onclick={() => (limit += PAGE)}>
+          {copy.showMore(Math.min(PAGE, entries.length - limit), entries.length - limit)}
+        </button>
+      {/if}
     </div>
   {/if}
 </div>
@@ -58,6 +68,12 @@
     color: var(--color-muted);
     cursor: pointer;
     font-size: inherit;
+  }
+
+  .more {
+    margin: 0.3rem 0 0.3rem 1.35rem;
+    padding: 0.2rem 0.6rem;
+    font-size: var(--size-sm);
   }
 
   .toggle-spacer {

@@ -27,6 +27,7 @@
   let dragStartPointer = { x: 0, y: 0 };
   let dragStartRect = { x: 0, y: 0, size: 0 };
 
+  let downloadName = $derived(`rounded-${inputFile?.name?.replace(/\.[^.]+$/, '')}.png`);
   let scale = $derived(displayWidth ? inputWidth / displayWidth : 1);
   let dispX = $derived(x / scale);
   let dispY = $derived(y / scale);
@@ -199,7 +200,13 @@
   }
 </script>
 
-<Dropzone on:files={handleFiles} />
+<Dropzone
+  item="photo"
+  formats="JPG, PNG or WebP"
+  accept="image/*"
+  loaded={!!inputFile}
+  on:files={handleFiles}
+/>
 
 {#if previewUrl}
   <div class="shape-picker">
@@ -238,20 +245,21 @@
   </div>
 
   <div class="options">
-    <button onclick={startCrop} disabled={state === 'working'}>{copy.button}</button>
+    <button class:primary={state !== 'done'} onclick={startCrop} disabled={state === 'working'}>
+      {copy.button}
+    </button>
   </div>
 {/if}
 
 <States {state} {progress} {error}>
-  <span slot="empty">{copy.empty}</span>
   <span slot="working">{copy.working}</span>
   <div slot="done">
     <p>{copy.done}</p>
     {#if resultUrl}
-      <a href={resultUrl} download={`rounded-${inputFile?.name}`}>Grab it</a>
+      <a href={resultUrl} download={downloadName}>Grab it</a>
       <a href={resultUrl} target="_blank" rel="noopener">{copy.preview}</a>
       <div>
-        <UseResultIn blob={resultBlob} name={`rounded-${inputFile?.name}`} from="round-crop" />
+        <UseResultIn blob={resultBlob} name={downloadName} from="round-crop" />
       </div>
     {/if}
   </div>
@@ -287,6 +295,7 @@
   .crop-stage img {
     display: block;
     max-width: 100%;
+    max-height: 520px;
     height: auto;
     user-select: none;
     -webkit-user-drag: none;
@@ -313,6 +322,13 @@
     border: 2px solid var(--color-paper);
     border-radius: 50%;
     touch-action: none;
+  }
+
+  .handle::after {
+    content: '';
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
   }
 
   .handle-tl {

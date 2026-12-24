@@ -6,7 +6,7 @@ const manifest: ToolManifest = {
   h1: 'Crop an image online',
   category: 'image',
   icon: 'crop',
-  summary: 'Trim an image down to a region.',
+  summary: 'Trim an image freely, or to a set ratio.',
   accepts: ['image/png', 'image/jpeg', 'image/webp'],
   produces: ['image/png', 'image/jpeg', 'image/webp'],
   seo: {
@@ -22,7 +22,7 @@ const manifest: ToolManifest = {
   faq: [
     {
       q: 'Are there preset ratios like 1:1 or 16:9?',
-      a: "Not yet, it's freeform. Drag the corners or edges to the exact region you want.",
+      a: 'Yes: 1:1, 4:5, 3:4, 4:3, 16:9, 9:16 and passport (35 by 45 mm). Pick one and the crop box keeps that shape as you drag. Pick Free to drag any shape.',
     },
     {
       q: 'Can I crop the same image twice?',

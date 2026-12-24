@@ -1,4 +1,5 @@
 <script>
+  import TextInput from '../../shell/TextInput.svelte';
   import VerifyNote from '../../shell/VerifyNote.svelte';
   import { copy } from './copy';
   import { jsonToYaml, yamlToJson } from './jsonYaml';
@@ -33,6 +34,12 @@
     }
   }
 
+  function clearOutput() {
+    output = '';
+    outputKind = null;
+    error = null;
+  }
+
   async function handleCopy() {
     if (!output) return;
     await navigator.clipboard.writeText(output);
@@ -57,10 +64,12 @@
 </script>
 
 <div class="json-yaml-tool">
-  <label class="input-label">
-    Input
-    <textarea bind:value={input} placeholder={copy.empty} spellcheck="false"></textarea>
-  </label>
+  <TextInput
+    bind:value={input}
+    accept=".json,.yaml,.yml,.txt,application/json"
+    placeholder={copy.empty}
+    onfile={clearOutput}
+  />
 
   {#if error}
     <p class="validation invalid">{error}</p>
@@ -88,26 +97,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-  }
-
-  .input-label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    font-size: var(--size-sm);
-    color: var(--color-muted);
-  }
-
-  textarea {
-    font-family: monospace;
-    font-size: var(--size-sm);
-    padding: 0.75rem;
-    min-height: 160px;
-    resize: vertical;
-    border: 1px solid var(--color-line);
-    border-radius: 4px;
-    background: var(--color-paper);
-    color: var(--color-ink);
   }
 
   .validation {
