@@ -6,7 +6,7 @@ export const copy = {
   minHint: 'keep at least 1 page',
   working: 'rebuilding the PDF on your machine',
   done: (count: number, size: string) =>
-    `${count} page${count !== 1 ? 's' : ''} -> one file, ${size}`,
+    `${count} page${count !== 1 ? 's' : ''} → one file, ${size}`,
   button: 'Save & keep it',
   download: 'Grab it',
   error: 'One of those PDFs is being difficult, mind trying another?',
