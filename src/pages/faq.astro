@@ -5,31 +5,31 @@ import { siteName, supportEmail, reportEmail } from '../config/site';
 const faqs = [
   {
     q: 'Is it really free?',
-    a: "Yeah, completely. No premium tier is coming later, no ads either. If we ever add a way to say thanks it'll be a tip jar, not a paywall.",
+    a: 'Yes. No ads and no paid tier. I might add a tip jar one day.',
   },
   {
     q: 'Do you store or see my files?',
-    a: `Nope, we can't even if we wanted to, everything happens right there in your browser tab. Don't take our word for it, open your network tab and watch nothing get sent. Full details on the <a href="/privacy/">privacy page</a>.`,
+    a: `No. The tools run in your browser tab, so your files never reach me. You can check: open the network tab while a tool runs, and no request will carry your file. The <a href="/privacy-proof/">verify page</a> shows you how.`,
   },
   {
     q: 'Why is there no sign-up?',
-    a: "Because we'd just be storing an email for no reason. There's no file attached to an account, nothing to save. Sign-ups exist to collect data, and we've got none to collect.",
+    a: "There's nothing to sign up for. Your files stay with you, so there's nothing for an account to hold.",
   },
   {
     q: 'Is the code open source?',
-    a: `Yep, MIT licensed. <a href="https://github.com/3141roy/personal-toolkit" target="_blank" rel="noopener">Go read it, copy what's useful, run your own copy</a>. We'd take a pull request over a thank-you email any day.`,
+    a: `Yes, under the MIT licence. It's all <a href="https://github.com/3141roy/personal-toolkit" target="_blank" rel="noopener">on GitHub</a>. Read it, copy it or run your own. Pull requests are welcome.`,
   },
   {
     q: 'Can I use this for important or regulated documents?',
-    a: `Be careful here. This isn't independently audited or certified. Great for everyday stuff, we wouldn't bet a legal filing or medical record on it. The boring version's in the <a href="/terms/">terms</a>.`,
+    a: `I wouldn't. Nobody independent has audited or certified these tools. They're fine for everyday files, but not for a legal filing or a medical record. The <a href="/terms/">terms</a> have the details.`,
   },
   {
     q: 'How do I report a bug?',
-    a: `Email us at <a href="mailto:${reportEmail}">${reportEmail}</a> and tell us what broke. We read every one, there's no support team filtering these out.`,
+    a: `Email <a href="mailto:${reportEmail}">${reportEmail}</a> with the tool you used and what went wrong. I read every one.`,
   },
   {
     q: 'Who built this?',
-    a: `Just someone who got sick of sketchy upload buttons and figured we could build better ones. Full rant on the <a href="/about/">about page</a>.`,
+    a: `One person, in spare time. The <a href="/about/">about page</a> says why.`,
   },
 ];
 
@@ -52,7 +52,7 @@ const schema = {
   heading="FAQ"
 >
   <Fragment slot="lead">
-    The questions people actually ask. Missing yours? <a href={`mailto:${supportEmail}`}>Email us</a
+    Short answers to the common ones. Missing yours? <a href={`mailto:${supportEmail}`}>Email me</a
     >.
   </Fragment>
 
