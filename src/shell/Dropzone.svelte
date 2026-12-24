@@ -1,6 +1,7 @@
 <script>
   import { createEventDispatcher, onMount } from 'svelte';
   import { take } from '../lib/handoff';
+  import { matchesAccept } from '../lib/matchesAccept';
   import { looksEncrypted } from '../lib/pdf/looksEncrypted';
   import LockedPdfNotice from './LockedPdfNotice.svelte';
   import { sharedCopy } from '../lib/copy/shared';
@@ -17,20 +18,6 @@
   let isDragging = false;
   let inputElement;
 
-  function matchesAccept(file) {
-    if (!accept) return true;
-    const name = file.name.toLowerCase();
-    const type = file.type.toLowerCase();
-    return accept
-      .split(',')
-      .map((p) => p.trim().toLowerCase())
-      .some((pattern) => {
-        if (pattern.startsWith('.')) return name.endsWith(pattern);
-        if (pattern.endsWith('/*')) return type.startsWith(pattern.slice(0, -1));
-        return type === pattern;
-      });
-  }
-
   async function isLockedPdf(file) {
     const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
     return isPdf && looksEncrypted(new Uint8Array(await file.arrayBuffer()));
@@ -38,8 +25,8 @@
 
   async function handleFiles(fileList) {
     const all = Array.from(fileList);
-    const accepted = all.filter(matchesAccept);
-    const rejected = all.filter((f) => !matchesAccept(f));
+    const accepted = all.filter((f) => matchesAccept(f, accept));
+    const rejected = all.filter((f) => !matchesAccept(f, accept));
     let files = accepted;
     lockedCount = 0;
     tooMany = !multiple && accepted.length > 1;

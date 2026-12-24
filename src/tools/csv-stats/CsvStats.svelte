@@ -1,4 +1,5 @@
 <script>
+  import TextInput from '../../shell/TextInput.svelte';
   import VerifyNote from '../../shell/VerifyNote.svelte';
   import { copy } from './copy';
   import { csvStats } from './csvStats';
@@ -9,7 +10,7 @@
 </script>
 
 <div class="csv-stats-tool">
-  <textarea bind:value={input} placeholder={copy.placeholder} spellcheck="false"></textarea>
+  <TextInput bind:value={input} accept=".csv,.txt,text/csv" placeholder={copy.placeholder} />
 
   {#if hasResult}
     <div class="totals">
@@ -60,19 +61,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
-  }
-
-  textarea {
-    width: 100%;
-    font-family: monospace;
-    font-size: var(--size-sm);
-    padding: 0.75rem;
-    min-height: 200px;
-    resize: vertical;
-    border: 1px solid var(--color-line);
-    border-radius: 4px;
-    background: var(--color-paper);
-    color: var(--color-ink);
   }
 
   .totals {

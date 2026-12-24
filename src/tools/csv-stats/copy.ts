@@ -1,5 +1,5 @@
 export const copy = {
-  placeholder: 'Paste CSV here, headers in the first row.',
+  placeholder: 'Paste CSV or drop a file, headers in the first row.',
   rows: 'rows',
   columns: 'columns',
   headName: 'column',
