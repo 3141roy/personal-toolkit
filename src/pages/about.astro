@@ -5,11 +5,11 @@ import { siteName, siteUrl, supportEmail } from '../config/site';
 const topQAs = [
   {
     q: 'What is Bundle?',
-    a: `Bundle.tools is exactly what the name says: a bundle of file tools in one place. Compress, merge, split, organize, and rotate PDFs. Resize, compress, convert, crop, and rotate images. One destination instead of bookmarking five different single-purpose sites, with developer and text tools joining the same bundle.`,
+    a: `A set of small file tools in one place. Merge, split and compress PDFs. Resize, crop and convert images. There are tools for JSON, CSV, cron and plain text too, plus a few generators. <a href="/all/">See them all</a>.`,
   },
   {
     q: "Can't find what you need?",
-    a: `Missing a tool you use all the time? <a href="mailto:${supportEmail}">Email us</a> or open a pull request, that's how the bundle grows. Every tool follows the same pattern, so adding one is more mechanical than magical.`,
+    a: `<a href="mailto:${supportEmail}">Email me</a> and tell me what's missing, or open a pull request. I add tools when I need them or when someone asks.`,
   },
 ];
 
@@ -38,13 +38,12 @@ const schema = {
 
 <DocLayout
   title={`About - Free Private Browser-Based Tools | ${siteName}`}
-  description={`Why ${siteName} is a private, browser-based, open source toolkit for PDF, image, and developer tools, and how open source is what makes the privacy claim checkable.`}
+  description={`Who makes ${siteName} and why: free PDF, image, text and developer tools that run in your browser. One person, open source, no ads and no uploads.`}
   heading="About"
 >
   <Fragment slot="lead">
-    I started {siteName} because "free" file tools upload your work to a server, wrap it in ads, beg for
-    a sign-up, and give you no way to check any of it. {siteName} runs entirely in your browser instead,
-    open source so you can check that for yourself.
+    I got tired of uploading a PDF to a site I'd never heard of just to merge two pages. So I built
+    my own tools, and I use them most days.
   </Fragment>
 
   <section>
@@ -53,25 +52,21 @@ const schema = {
   </section>
 
   <section>
-    <h2>Browser-based, by construction</h2>
+    <h2>Where your files go</h2>
     <p>
-      Every tool, PDF and image alike, runs entirely inside your browser tab. There's no server in
-      the loop, so there's no upload, no processing queue, and no "we delete it after 24 hours" fine
-      print, because your file never leaves your device in the first place. Every result comes with
-      a preview too, so you can check it before you download.
+      Nowhere. The tools run in your browser tab, and there is no upload server behind them. You can
+      check that yourself: the <a href="/privacy-proof/">verify page</a> shows you how, and the MIT-licensed
+      code is on{' '}
+      <a href="https://github.com/3141roy/personal-toolkit" target="_blank" rel="noopener">GitHub</a
+      >. If you find something that doesn't match, please tell me.
     </p>
   </section>
 
   <section>
-    <h2>Open source is how you check</h2>
+    <h2>See it before you save it</h2>
     <p>
-      Anyone can claim their tool is private. That claim is only worth something if you can verify
-      it, so every line is <a
-        href="https://github.com/3141roy/personal-toolkit"
-        target="_blank"
-        rel="noopener">open source under MIT</a
-      >. Read the code, watch the network tab, or run your own copy. If something doesn't match what
-      we're claiming here, that's worth more to us than a good review.
+      Every PDF and image tool shows you the result before you download it. Some open it in a new
+      tab. Others, like background removal, give you a before and after slider.
     </p>
   </section>
 
@@ -81,26 +76,16 @@ const schema = {
   </section>
 
   <section>
-    <h2>Why it exists</h2>
-    <p>
-      {siteName} has no server to upload to, no backend at all. Private isn't a policy we chose, it's
-      what happens when there's nothing to leak from.
-    </p>
+    <h2>What it costs</h2>
+    <p>Nothing. No ads and no paid tier. I might add a tip jar one day.</p>
   </section>
 
   <section>
-    <h2>Support</h2>
+    <h2>Who's behind it</h2>
     <p>
-      No ads, no paid tier, not now, not later. If it's useful to you, that's the point. Donations
-      may show up someday, a paywall never will.
-    </p>
-  </section>
-
-  <section>
-    <h2>Contact</h2>
-    <p>
-      Small team, spare time, no support desk. <a href={`mailto:${supportEmail}`}>{supportEmail}</a> still
-      gets read.
+      One person, in spare time. There's no support desk, but I read everything sent to <a
+        href={`mailto:${supportEmail}`}>{supportEmail}</a
+      >.
     </p>
   </section>
 </DocLayout>
