@@ -22,6 +22,8 @@
   let doneCount = $derived(files.filter((f) => f.status === 'done').length);
   let workingCount = $derived(files.filter((f) => f.status === 'working').length);
 
+  let sizeMissing = $derived(operation === 'resize' && !(resizeWidth > 0 && resizeHeight > 0));
+
   function handleFiles(event) {
     const dropped = event.detail;
     const kept = files.filter(
@@ -157,6 +159,7 @@
 <Dropzone
   item="photo"
   formats="JPG, PNG or WebP"
+  accept="image/*"
   loaded={files.length > 0}
   multiple
   on:files={handleFiles}
@@ -181,11 +184,11 @@
   {#if operation === 'resize'}
     <div class="options">
       <label>
-        Width
+        Max width
         <input type="number" bind:value={resizeWidth} min="1" />
       </label>
       <label>
-        Height
+        Max height
         <input type="number" bind:value={resizeHeight} min="1" />
       </label>
     </div>
@@ -218,17 +221,19 @@
   {/if}
 
   <div class="actions">
-    <button class:primary={doneCount === 0} onclick={startAll} disabled={processing}>
+    <button class:primary={doneCount === 0} onclick={startAll} disabled={processing || sizeMissing}>
       {copy.button}
     </button>
     {#if doneCount > 0}
       <button type="button" class="primary" onclick={downloadAll}>{copy.downloadAll}</button>
     {/if}
-    {#if workingCount > 0}
-      <span class="status-line">{copy.working(doneCount, files.length)}</span>
-    {:else if doneCount > 0}
-      <span class="status-line">{copy.done(doneCount)}</span>
-    {/if}
+    <span class="status-line" role="status">
+      {#if workingCount > 0}
+        {copy.working(doneCount, files.length)}
+      {:else if doneCount > 0}
+        {copy.done(doneCount)}
+      {/if}
+    </span>
   </div>
 
   <ul class="file-list">

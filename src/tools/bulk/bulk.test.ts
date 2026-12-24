@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { processOne } from './bulk';
+import { fitWithin, processOne } from './bulk';
 
 async function makeTestImage(width: number, height: number): Promise<Blob> {
   const canvas = new OffscreenCanvas(width, height);
@@ -12,12 +12,26 @@ async function makeTestImage(width: number, height: number): Promise<Blob> {
   return canvas.convertToBlob({ type: 'image/png' });
 }
 
+describe('fitWithin', () => {
+  it.each([
+    [600, 1200, 300, 600],
+    [4000, 1000, 800, 200],
+    [800, 600, 800, 600],
+    [5000, 1, 800, 1],
+  ])('fits %ix%i into 800x600 as %ix%i', (width, height, w, h) => {
+    expect(fitWithin({ width, height }, { width: 800, height: 600 })).toEqual({
+      width: w,
+      height: h,
+    });
+  });
+});
+
 describe('processOne', () => {
-  it('dispatches to resize', async () => {
+  it('fits a resize inside the box without squashing', async () => {
     const input = await makeTestImage(200, 200);
     const output = await processOne(input, { type: 'resize', opts: { width: 50, height: 40 } });
     const bitmap = await createImageBitmap(output);
-    expect(bitmap.width).toBe(50);
+    expect(bitmap.width).toBe(40);
     expect(bitmap.height).toBe(40);
   });
 
